@@ -1,0 +1,16 @@
+{
+  "name": "Raghvendra — Developer Portfolio",
+  "short_name": "RAGHVENDRA.OS",
+  "description": "Personal developer portfolio of Raghvendra — BCA student, frontend developer, and aspiring software engineer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07090e",
+  "theme_color": "#07090e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

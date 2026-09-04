@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- SEO & Social Metadata -->
+  <title>Raghvendra — BCA Student • Frontend Developer • Aspiring Software Engineer</title>
+  <meta name="description" content="Personal developer portfolio of Raghvendra (RAGHVENDRA.OS) — BCA student, frontend developer, and aspiring software engineer focused on building practical web projects and problem solving." />
+  <meta name="keywords" content="Raghvendra, Frontend Developer, BCA Student, Software Engineer, Portfolio, JavaScript, Python, Web Development" />
+  <meta name="author" content="Raghvendra" />
+  <meta name="theme-color" content="#07090e" />
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:title" content="Raghvendra — Developer Portfolio" />
+  <meta property="og:description" content="I build. I solve. I keep learning. Explore projects, skills, and interactive terminal." />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon & PWA Manifest -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. RAGHVENDRA.OS BOOT SEQUENCE SCREEN
+       ========================================================================= -->
+  <div id="boot-screen" role="dialog" aria-label="System Initializing">
+    <div class="boot-terminal-box">
+      <div class="boot-header-title">&gt; RAGHVENDRA.OS // BOOT LOADER v2.6.4</div>
+      
+      <div class="boot-logs-container" id="boot-logs"></div>
+
+      <div class="boot-progress-bar-container">
+        <div class="boot-progress-bar-fill" id="boot-progress-bar"></div>
+      </div>
+
+      <div class="boot-footer-bar">
+        <span>STATUS: <span id="boot-progress-text" class="text-cyan">0%</span></span>
+        <button class="boot-skip-btn" id="boot-skip-btn">SKIP [ESC]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Canvas & Grid Elements -->
+  <div id="bg-canvas-container"></div>
+  <canvas id="matrix-canvas"></canvas>
+  <div class="cyber-grid-overlay"></div>
+  <div class="cyber-vignette"></div>
+
+  <!-- =========================================================================
+       2. FLOATING HUD NAVIGATION BAR
+       ========================================================================= -->
+  <header class="navbar-wrapper">
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="#hero" class="nav-brand" id="nav-brand-logo">
+        <span class="brand-prefix">R/</span>
+        <span>RAGHVENDRA.OS</span>
+        <span class="brand-badge hide-mobile">ONLINE</span>
+      </a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#hero" class="nav-link active">HOME</a></li>
+        <li><a href="#about" class="nav-link">ABOUT</a></li>
+        <li><a href="#skills" class="nav-link">SKILLS</a></li>
+        <li><a href="#projects" class="nav-link">PROJECTS</a></li>
+        <li><a href="#github" class="nav-link">GITHUB</a></li>
+        <li><a href="#achievements" class="nav-link">AWARDS</a></li>
+        <li><a href="#contact" class="nav-link">CONTACT</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="btn-icon-hud" id="reboot-nav-btn" title="Replay RAGHVENDRA.OS Boot Animation" aria-label="Replay Boot Sequence">
+          <span class="font-mono text-cyan" style="font-size: 0.85rem;">⟳</span>
+        </button>
+        <button class="btn-icon-hud" id="sound-toggle-btn" title="Toggle UI Sound Effects" aria-label="Toggle UI Sound">
+          <span class="font-mono text-muted" style="font-size: 0.8rem;">🔇 OFF</span>
+        </button>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle Navigation Menu">
+          ☰
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================================================
+         3. HERO SECTION & INTERACTIVE TERMINAL HUD
+         ========================================================================= -->
+    <section class="hero-section" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          
+          <!-- Left Column: Hero Content & Identity -->
+          <div class="hero-content-col">
+            <div class="hero-telemetry-badge">
+              <span class="pulse-dot"></span>
+              <span>SYSTEM ONLINE // USER: RAGHVENDRA</span>
+            </div>
+
+            <h1 class="hero-name">RAGHVENDRA</h1>
+            
+            <div class="hero-role">
+              <span>BCA STUDENT</span>
+              <span class="text-muted">•</span>
+              <span>FRONTEND DEVELOPER</span>
+              <span class="text-muted">•</span>
+              <span>ASPIRING SOFTWARE ENGINEER</span>
+            </div>
+
+            <h2 class="hero-headline">
+              I build. I solve. <span class="highlight">I keep learning.</span>
+            </h2>
+
+            <p class="hero-description">
+              Passionate BCA student and aspiring software developer focused on frontend development, programming, databases, and problem solving.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#projects" class="btn btn-primary" id="hero-btn-projects">
+                <span>EXPLORE PROJECTS</span>
+                <span class="font-mono">↓</span>
+              </a>
+              <a href="https://github.com/raghvendra-13" target="_blank" rel="noopener noreferrer" class="btn btn-cyber" id="hero-btn-github">
+                <span>GITHUB</span>
+                <span class="font-mono">↗</span>
+              </a>
+              <a href="#contact" class="btn btn-outline" id="hero-btn-contact">
+                <span>CONTACT</span>
+              </a>
+            </div>
+
+            <div class="hero-quick-status">
+              <div class="status-micro-item">
+                <span class="text-cyan font-mono">&gt; STATUS:</span>
+                <span class="val">Building &amp; Learning</span>
+              </div>
+              <div class="status-micro-item">
+                <span class="text-cyan font-mono">&gt; FOCUS:</span>
+                <span class="val">Frontend &amp; Python</span>
+              </div>
+              <div class="status-micro-item">
+                <span class="text-cyan font-mono">&gt; CURRICULUM:</span>
+                <span class="val">BCA Degree</span>
+              </div>
+              <div class="status-micro-item">
+                <span class="text-cyan font-mono">&gt; GOAL:</span>
+                <span class="val">Software Engineer</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Terminal & Code Inspector -->
+          <div class="hero-terminal-col">
+            <div class="terminal-card" id="main-terminal">
+              
+              <div class="terminal-header">
+                <div class="terminal-dots">
+                  <span class="t-dot red"></span>
+                  <span class="t-dot yellow"></span>
+                  <span class="t-dot green"></span>
+                </div>
+
+                <div class="terminal-tabs">
+                  <button class="terminal-tab-btn active" data-tab="terminal">
+                    <span class="font-mono">$_</span>
+                    <span>Terminal</span>
+                  </button>
+                  <button class="terminal-tab-btn" data-tab="inspector">
+                    <span class="font-mono">{ }</span>
+                    <span>Profile.ts</span>
+                  </button>
+                  <button class="terminal-tab-btn" data-tab="diagnostics">
+                    <span class="font-mono">⚡</span>
+                    <span>Diagnostics</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tab 1: Terminal Shell -->
+              <div class="terminal-body terminal-tab-content active" id="tab-content-terminal">
+                <div class="terminal-history" id="terminal-history"></div>
+
+                <div class="terminal-input-row">
+                  <span class="terminal-prompt">raghvendra@dev:~$</span>
+                  <input
+                    type="text"
+                    id="terminal-input"
+                    class="terminal-input"
+                    placeholder="type 'help' or try quick chips..."
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-label="Terminal command input"
+                  />
+                  <span class="terminal-cursor-char"></span>
+                </div>
+              </div>
+
+              <!-- Tab 2: Profile.ts Inspector -->
+              <div class="terminal-body terminal-tab-content" id="tab-content-inspector">
+                <pre style="color: var(--text-secondary);"><span class="cmd-cyan">interface</span> <span class="cmd-highlight">DeveloperProfile</span> {
+  name: <span class="text-cyan">"Raghvendra"</span>;
+  degree: <span class="text-cyan">"BCA Student"</span>;
+  role: <span class="text-cyan">"Frontend Developer • Aspiring Software Engineer"</span>;
+  personality: [
+    <span class="text-cyan">"Realistic"</span>,
+    <span class="text-cyan">"Confident"</span>,
+    <span class="text-cyan">"Humorous"</span>,
+    <span class="text-cyan">"Curious about tech"</span>,
+    <span class="text-cyan">"Problem-solving oriented"</span>
+  ];
+  coreStack: {
+    frontend: [<span class="text-cyan">"HTML"</span>, <span class="text-cyan">"CSS"</span>, <span class="text-cyan">"JavaScript"</span>];
+    programming: [<span class="text-cyan">"Python"</span>, <span class="text-cyan">"Java"</span>];
+    systems: [<span class="text-cyan">"Databases"</span>, <span class="text-cyan">"Git"</span>, <span class="text-cyan">"GitHub"</span>, <span class="text-cyan">"APIs"</span>];
+  };
+  goal: <span class="text-cyan">"Software Engineer with strong coding skills"</span>;
+}
+
+<span class="cmd-dim">// Ready for internships &amp; collaborative engineering projects</span>
+<span class="cmd-cyan">export default</span> DeveloperProfile;</pre>
+              </div>
+
+              <!-- Tab 3: System Diagnostics -->
+              <div class="terminal-body terminal-tab-content" id="tab-content-diagnostics">
+                <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                  <div class="cmd-cyan">[ RAGHVENDRA.OS DIAGNOSTICS ]</div>
+                  <div>● Core Engine: <span class="cmd-highlight">Modular ES6+ / Native DOM</span></div>
+                  <div>● Rendering Mode: <span class="cmd-green">Hardware Accelerated 60 FPS</span></div>
+                  <div>● Active Modules: <span class="cmd-highlight">Terminal, 3D Physics, Canvas Constellation, Audio Synths</span></div>
+                  <div>● Network Status: <span class="cmd-green">100% Latency Optimal (Local Zero-Delay)</span></div>
+                  <div>● Secret Protocol: <span class="cmd-dim">Type 'sudo hire raghvendra' in terminal</span></div>
+                  <div>● Easter Egg: <span class="cmd-dim">Type 'matrix' to toggle cyber matrix rain</span></div>
+                </div>
+              </div>
+
+              <!-- Quick Command Chips Bar -->
+              <div class="terminal-quick-chips">
+                <span class="chip-label">Quick Run:</span>
+                <button class="cmd-chip" data-cmd="help">help</button>
+                <button class="cmd-chip" data-cmd="about">about</button>
+                <button class="cmd-chip" data-cmd="skills">skills</button>
+                <button class="cmd-chip" data-cmd="projects">projects</button>
+                <button class="cmd-chip" data-cmd="status">status</button>
+                <button class="cmd-chip" data-cmd="sudo hire raghvendra">sudo hire</button>
+                <button class="cmd-chip" data-cmd="joke">joke</button>
+                <button class="cmd-chip" data-cmd="matrix">matrix</button>
+                <button class="cmd-chip" data-cmd="reboot">reboot</button>
+                <button class="cmd-chip" data-cmd="clear">clear</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. ABOUT SECTION & DEVELOPER STATUS BOARD
+         ========================================================================= -->
+    <section class="section" id="about">
+      <div class="container">
+        
+        <div class="section-header reveal">
+          <span class="section-tag">01 // IDENTITY &amp; PHILOSOPHY</span>
+          <h2 class="section-title">About Raghvendra</h2>
+          <p class="section-subtitle">
+            Grounding core computer science concepts with hands-on development and a curiosity for practical engineering.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          
+          <!-- Left: Foundation Bio & Philosophy Pillars -->
+          <div class="glass-card reveal delay-1">
+            <div class="card-shine"></div>
+            
+            <p class="about-bio-text">
+              "I'm Raghvendra, a BCA student and aspiring software engineer who enjoys building things, solving problems, and continuously improving my coding skills."
+            </p>
+
+            <p class="about-bio-text" style="font-size: 0.95rem; color: var(--text-muted);">
+              Passionate BCA student and aspiring software developer with a strong foundation in core computer science concepts, object-oriented programming, and web development. Interested in building practical projects, improving problem-solving skills, and continuously learning new technologies.
+            </p>
+
+            <h3 style="font-size: 1.1rem; margin-top: 1.75rem; margin-bottom: 0.5rem; color: #fff;">
+              Development Philosophy
+            </h3>
+
+            <div class="about-pillars-grid" id="about-pillars"></div>
+          </div>
+
+          <!-- Right: Real-time Developer Status Panel -->
+          <div class="glass-card status-panel-card reveal delay-2">
+            <div class="card-shine"></div>
+
+            <div class="panel-header-badge">
+              <span class="panel-title">CURRENT DEVELOPER STATUS</span>
+              <span class="pulse-dot"></span>
+            </div>
+
+            <div class="status-rows" id="status-panel-rows"></div>
+
+            <div class="status-note-box">
+              <span class="text-cyan font-mono">&gt; PHILOSOPHY:</span>
+              Realistic, confident, and constantly refining problem-solving and software engineering fundamentals.
+            </div>
+
+            <div style="background: rgba(0,0,0,0.25); border-radius: 8px; padding: 1rem; border: 1px solid var(--border-subtle);">
+              <div class="font-mono text-cyan" style="font-size: 0.78rem; margin-bottom: 0.35rem;">// HUMOR SNIPPET</div>
+              <div class="font-mono text-muted" style="font-size: 0.8rem; line-height: 1.5;">
+                "BUGS: They're features until proven otherwise. 🐞"
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. SKILLS SECTION & INTERACTIVE GAUGES
+         ========================================================================= -->
+    <section class="section" id="skills">
+      <div class="container">
+        
+        <div class="section-header reveal">
+          <span class="section-tag">02 // TECHNICAL COMPETENCIES</span>
+          <h2 class="section-title">Skills &amp; Technologies</h2>
+          <p class="section-subtitle">
+            Honest, discrete competency levels reflecting active coursework, programming practice, and hands-on building.
+          </p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="skills-filter-bar reveal" id="skills-filter-bar"></div>
+
+        <!-- Skills Cards Grid -->
+        <div class="skills-grid" id="skills-container"></div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. PROJECTS SECTION & 3D TILT CARDS
+         ========================================================================= -->
+    <section class="section" id="projects">
+      <div class="container">
+        
+        <div class="section-header reveal">
+          <span class="section-tag">03 // FEATURED PROJECTS &amp; CODE</span>
+          <h2 class="section-title">Projects Showcase</h2>
+          <p class="section-subtitle">
+            Practical development projects designed around healthcare accessibility, digital security, and algorithm research.
+          </p>
+        </div>
+
+        <!-- Projects Cards Grid -->
+        <div class="projects-grid" id="projects-container"></div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         7. GITHUB & CONTRIBUTION SHOWCASE
+         ========================================================================= -->
+    <section class="section" id="github">
+      <div class="container">
+        
+        <div class="section-header reveal">
+          <span class="section-tag">04 // VERSION CONTROL &amp; TELEMETRY</span>
+          <h2 class="section-title">GitHub Showcase</h2>
+          <p class="section-subtitle">
+            Open-source repositories, commit activity stream, and version control telemetry for <span class="text-cyan font-mono">@raghvendra-13</span>.
+          </p>
+        </div>
+
+        <div id="github-container"></div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         8. ACHIEVEMENTS SECTION (COLLEGE-LEVEL RECOGNITION)
+         ========================================================================= -->
+    <section class="section" id="achievements">
+      <div class="container">
+        
+        <div class="section-header reveal">
+          <span class="section-tag">05 // HONORS &amp; RECOGNITION</span>
+          <h2 class="section-title">Achievements</h2>
+          <p class="section-subtitle">
+            Recognitions and awards earned during academic and technical milestones.
+          </p>
+        </div>
+
+        <div class="achievement-showcase-card reveal" id="achievement-content"></div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         9. CONTACT & CTA SECTION
+         ========================================================================= -->
+    <section class="section" id="contact">
+      <div class="container">
+        
+        <div class="contact-glass-box reveal">
+          <span class="section-tag" style="margin-bottom: 1.5rem;">06 // SECURE TRANSMISSION CHANNEL</span>
+          
+          <h2 class="contact-cta-title">
+            Let's build something <span class="text-cyan">worth debugging.</span>
+          </h2>
+          
+          <p class="contact-cta-desc">
+            Open to internships, software engineering discussions, open-source projects, and technical collaborations. Transmit a direct packet to my terminal or connect via channels.
+          </p>
+
+          <!-- Interactive Cyber Transmission Form (Google Cloud Firebase & Vercel) -->
+          <div class="transmission-hud-container">
+            <div class="hud-window-bar">
+              <div class="hud-window-dots">
+                <span class="hud-dot red"></span>
+                <span class="hud-dot yellow"></span>
+                <span class="hud-dot green"></span>
+              </div>
+              <div class="hud-window-title font-mono">PACKET_TRANSMITTER // SECURE_SOCKET_TLS</div>
+              <div class="hud-badge font-mono" id="tx-hud-status-badge">READY</div>
+            </div>
+
+            <form class="transmission-form" id="transmission-form" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="tx-name" class="form-label font-mono"><span class="text-cyan">&gt;</span> SENDER_IDENTITY *</label>
+                  <input type="text" id="tx-name" name="name" class="cyber-input" placeholder="Your name or company handle" required autocomplete="name" />
+                </div>
+                <div class="form-group">
+                  <label for="tx-email" class="form-label font-mono"><span class="text-cyan">&gt;</span> RETURN_CHANNEL (EMAIL) *</label>
+                  <input type="email" id="tx-email" name="email" class="cyber-input" placeholder="you@domain.com" required autocomplete="email" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="tx-subject" class="form-label font-mono"><span class="text-cyan">&gt;</span> TRANSMISSION_INTENT</label>
+                <div class="cyber-select-wrapper">
+                  <select id="tx-subject" name="subject" class="cyber-select">
+                    <option value="Internship / Full-Time Opportunity">💼 Internship / Full-Time Opportunity</option>
+                    <option value="Software Engineering Project">⚡ Software Engineering Project</option>
+                    <option value="Technical Collaboration">🤝 Technical Collaboration</option>
+                    <option value="Developer Coffee &amp; Chat">☕ Developer Coffee &amp; Chat</option>
+                    <option value="General Transmission">📡 General Transmission</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="tx-message" class="form-label font-mono"><span class="text-cyan">&gt;</span> PACKET_PAYLOAD (MESSAGE) *</label>
+                <textarea id="tx-message" name="message" class="cyber-textarea" rows="4" placeholder="Type your message, role details, or collaboration inquiry here..." required></textarea>
+              </div>
+
+              <div class="transmission-controls">
+                <button type="submit" class="btn btn-primary btn-transmit" id="tx-submit-btn">
+                  <span class="btn-tx-text font-mono">TRANSMIT PACKET</span>
+                  <span class="font-mono">⚡</span>
+                </button>
+                <div class="tx-backend-indicator font-mono" id="tx-backend-indicator">
+                  <span class="pulse-dot"></span>
+                  <span id="tx-backend-badge">BACKEND: INITIALIZING</span>
+                </div>
+              </div>
+
+              <!-- Live HUD Transmission Feedback Console -->
+              <div class="hud-tx-feedback" id="hud-tx-feedback" style="display: none;">
+                <div class="hud-tx-header font-mono">
+                  <span class="text-cyan">&gt; TELEMETRY_STREAM //</span>
+                  <span id="hud-tx-log-status" class="text-cyan">IN PROGRESS</span>
+                </div>
+                <div class="hud-tx-log font-mono" id="hud-tx-log"></div>
+              </div>
+            </form>
+          </div>
+
+          <div class="contact-divider">
+            <span class="font-mono">DIRECT COMMUNICATION CHANNELS</span>
+          </div>
+
+          <div class="contact-buttons-row">
+            <a href="https://github.com/raghvendra-13" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="contact-btn-gh">
+              <span>VIEW GITHUB</span>
+              <span class="font-mono">↗</span>
+            </a>
+
+            <!-- Editable LinkedIn Link (Configured in data/profile.js) -->
+            <a href="https://linkedin.com/in/YOUR-LINKEDIN-USERNAME" target="_blank" rel="noopener noreferrer" class="btn btn-cyber" id="contact-btn-linkedin">
+              <span>CONNECT ON LINKEDIN</span>
+              <span class="font-mono">↗</span>
+            </a>
+
+            <button class="btn btn-cyber" id="copy-email-btn">
+              <span>COPY EMAIL</span>
+              <span class="font-mono">📋</span>
+            </button>
+
+            <!-- Editable Resume Download (Configured in data/profile.js) -->
+            <a href="#resume-placeholder" class="btn btn-outline" id="download-resume-btn" download>
+              <span>DOWNLOAD RESUME</span>
+              <span class="font-mono">↓</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       10. TELEMETRY FOOTER
+       ========================================================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        
+        <div class="footer-telemetry">
+          <span class="item">
+            <span class="pulse-dot"></span>
+            <span>RAGHVENDRA.OS: <span class="val">ONLINE</span></span>
+          </span>
+          <span class="item">
+            <span>LOCAL TIME:</span>
+            <span class="val" id="telemetry-clock">--:--:--</span>
+          </span>
+          <span class="item">
+            <span>SESSION UPTIME:</span>
+            <span class="val" id="telemetry-uptime">0m 00s</span>
+          </span>
+          <span class="item">
+            <span>GLOBAL VISITS:</span>
+            <span class="val text-cyan font-mono" id="telemetry-visits">--</span>
+          </span>
+        </div>
+
+        <div class="footer-copy">
+          Designed for <span class="text-cyan">Raghvendra</span> &bull; Built with Clean Web Standards
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       11. PROJECT DEEP-DIVE MODAL DIALOG
+       ========================================================================= -->
+  <div class="modal-overlay" id="project-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+    <div class="modal-container" id="project-modal-container">
+      <div class="modal-header">
+        <div class="modal-header-title" id="project-modal-title">
+          <span>Project Details</span>
+        </div>
+        <button class="modal-close-btn" id="project-modal-close" aria-label="Close Project Modal">✕</button>
+      </div>
+
+      <div class="modal-content" id="project-modal-body"></div>
+
+      <div class="modal-footer" id="project-modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Pill for Copying -->
+  <div class="copy-feedback-toast" id="copy-toast">Copied to clipboard!</div>
+
+  <!-- Scripts -->
+  <script type="module">
+    import "./js/main.js";
+    window.__esModulesLoaded = true;
+  </script>
+  <script>
+    // Universal fallback: If opened via file:// where ES modules are blocked by browser CORS
+    window.addEventListener("DOMContentLoaded", () => {
+      setTimeout(() => {
+        if (!window.__esModulesLoaded) {
+          const script = document.createElement("script");
+          script.src = "./js/bundle.js";
+          document.body.appendChild(script);
+        }
+      }, 100);
+    });
+  </script>
+</body>
+</html>

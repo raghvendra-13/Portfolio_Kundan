@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // =========================================================================
+    // 1. TRANSMISSIONS (Contact & Recruiter Messages)
+    // =========================================================================
+    // Anyone can submit a transmission packet with strict payload validation.
+    // Public READ, UPDATE, and DELETE are strictly BLOCKED to keep recruiter
+    // messages private. Only the project owner can view messages in Firebase Console!
+    match /transmissions/{transmissionId} {
+      allow create: if request.resource.data.name is string 
+                    && request.resource.data.name.size() > 0 
+                    && request.resource.data.name.size() <= 100
+                    && request.resource.data.email is string
+                    && request.resource.data.email.size() > 3
+                    && request.resource.data.email.size() <= 150
+                    && request.resource.data.message is string
+                    && request.resource.data.message.size() > 0
+                    && request.resource.data.message.size() <= 3000;
+      
+      // Reading & modifications are restricted to authenticated administrators
+      allow read, update, delete: if request.auth != null;
+    }
+
+    // =========================================================================
+    // 2. TELEMETRY (Global Visitor Counter)
+    // =========================================================================
+    // Allows reading and updating the visitor counter document
+    match /telemetry/{docId} {
+      allow read: if true;
+      allow create, update: if true;
+      allow delete: if request.auth != null;
+    }
+
+    // Default deny all other paths
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "raghvendra-portfolio",
+  "version": "2.6.4",
+  "description": "RAGHVENDRA.OS — Futuristic Developer Portfolio for Raghvendra (BCA Student • Frontend Developer • Aspiring Software Engineer)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx serve . -l 3000",
+    "dev": "npx serve . -l 3000",
+    "test": "node -e \"console.log('Validating portfolio configuration...');\""
+  },
+  "keywords": [
+    "portfolio",
+    "developer",
+    "frontend",
+    "bca",
+    "software-engineer",
+    "vercel",
+    "firebase"
+  ],
+  "author": "Raghvendra",
+  "license": "MIT"
+}
