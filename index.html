@@ -3,189 +3,245 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
+
   <!-- SEO & Social Metadata -->
-  <title>Raghvendra — BCA Student • Frontend Developer • Aspiring Software Engineer</title>
-  <meta name="description" content="Personal developer portfolio of Raghvendra (RAGHVENDRA.OS) — BCA student, frontend developer, and aspiring software engineer focused on building practical web projects and problem solving." />
-  <meta name="keywords" content="Raghvendra, Frontend Developer, BCA Student, Software Engineer, Portfolio, JavaScript, Python, Web Development" />
-  <meta name="author" content="Raghvendra" />
-  <meta name="theme-color" content="#07090e" />
+  <title>Raghvendra Pratap Singh — Student | Frontend Developer | Aspiring Software Engineer</title>
+  <meta name="description" content="Portfolio of Raghvendra Pratap Singh — BCA student, frontend developer, problem solver, and aspiring software engineer passionate about Python, web engineering, and building practical solutions." />
+  <meta name="keywords" content="Raghvendra Pratap Singh, Raghvendra, Frontend Developer, BCA Student, Software Engineer, Python, JavaScript, Portfolio" />
+  <meta name="author" content="Raghvendra Pratap Singh" />
+  <meta name="theme-color" content="#070709" />
 
   <!-- OpenGraph Metadata -->
-  <meta property="og:title" content="Raghvendra — Developer Portfolio" />
-  <meta property="og:description" content="I build. I solve. I keep learning. Explore projects, skills, and interactive terminal." />
+  <meta property="og:title" content="Raghvendra Pratap Singh — Software Engineer Portfolio" />
+  <meta property="og:description" content="Turning Ideas Into Intelligent Digital Experiences. Explore projects, Python & frontend skills, and interactive developer studio." />
   <meta property="og:type" content="website" />
 
   <!-- Favicon & PWA Manifest -->
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="manifest" href="./site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
 
+  <!-- Premium Typography: Space Grotesk, Inter, JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
   <!-- Stylesheets -->
+  <link rel="stylesheet" href="./src/shaders/threeui.css" />
   <link rel="stylesheet" href="./css/style.css" />
   <link rel="stylesheet" href="./css/components.css" />
   <link rel="stylesheet" href="./css/animations.css" />
   <link rel="stylesheet" href="./css/responsive.css" />
 </head>
 <body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <!-- Ambient Background Layers -->
+  <div id="bg-canvas-container" aria-hidden="true"></div>
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-mesh" aria-hidden="true"></div>
+  <div class="cyber-grid-overlay" aria-hidden="true"></div>
+  <div class="cyber-vignette" aria-hidden="true"></div>
 
   <!-- =========================================================================
-       1. RAGHVENDRA.OS BOOT SEQUENCE SCREEN
+       1. STICKY GLASS NAVIGATION BAR
        ========================================================================= -->
-  <div id="boot-screen" role="dialog" aria-label="System Initializing">
-    <div class="boot-terminal-box">
-      <div class="boot-header-title">&gt; RAGHVENDRA.OS // BOOT LOADER v2.6.4</div>
-      
-      <div class="boot-logs-container" id="boot-logs"></div>
-
-      <div class="boot-progress-bar-container">
-        <div class="boot-progress-bar-fill" id="boot-progress-bar"></div>
-      </div>
-
-      <div class="boot-footer-bar">
-        <span>STATUS: <span id="boot-progress-text" class="text-cyan">0%</span></span>
-        <button class="boot-skip-btn" id="boot-skip-btn">SKIP [ESC]</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Background Canvas & Grid Elements -->
-  <div id="bg-canvas-container"></div>
-  <canvas id="matrix-canvas"></canvas>
-  <div class="cyber-grid-overlay"></div>
-  <div class="cyber-vignette"></div>
-
-  <!-- =========================================================================
-       2. FLOATING HUD NAVIGATION BAR
-       ========================================================================= -->
-  <header class="navbar-wrapper">
+  <header class="navbar-wrapper" id="navbar-wrapper">
     <nav class="navbar" aria-label="Main Navigation">
       <a href="#hero" class="nav-brand" id="nav-brand-logo">
-        <span class="brand-prefix">R/</span>
-        <span>RAGHVENDRA.OS</span>
-        <span class="brand-badge hide-mobile">ONLINE</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </span>
+        <span class="brand-name">Raghvendra</span>
+        <span class="brand-dot" aria-hidden="true"></span>
       </a>
 
       <ul class="nav-menu" id="nav-menu">
-        <li><a href="#hero" class="nav-link active">HOME</a></li>
-        <li><a href="#about" class="nav-link">ABOUT</a></li>
-        <li><a href="#skills" class="nav-link">SKILLS</a></li>
-        <li><a href="#projects" class="nav-link">PROJECTS</a></li>
-        <li><a href="#github" class="nav-link">GITHUB</a></li>
-        <li><a href="#achievements" class="nav-link">AWARDS</a></li>
-        <li><a href="#contact" class="nav-link">CONTACT</a></li>
+        <span class="nav-active-pill" id="nav-active-pill" aria-hidden="true"></span>
+        <li><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
       </ul>
 
       <div class="nav-actions">
-        <button class="btn-icon-hud" id="reboot-nav-btn" title="Replay RAGHVENDRA.OS Boot Animation" aria-label="Replay Boot Sequence">
-          <span class="font-mono text-cyan" style="font-size: 0.85rem;">⟳</span>
-        </button>
         <button class="btn-icon-hud" id="sound-toggle-btn" title="Toggle UI Sound Effects" aria-label="Toggle UI Sound">
-          <span class="font-mono text-muted" style="font-size: 0.8rem;">🔇 OFF</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
         </button>
-        <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle Navigation Menu">
-          ☰
+        <button class="btn-icon-hud" id="reboot-nav-btn" title="Launch System Boot Sequence" aria-label="Replay OS Boot Sequence">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+        </button>
+        <a href="#contact" class="btn btn-nav-cta hide-mobile">Let's Talk</a>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
       </div>
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- =========================================================================
-         3. HERO SECTION & INTERACTIVE TERMINAL HUD
+         2. HERO SECTION & INTERACTIVE DEVELOPER STUDIO
          ========================================================================= -->
     <section class="hero-section" id="hero">
       <div class="container">
         <div class="hero-grid">
-          
-          <!-- Left Column: Hero Content & Identity -->
+
+          <!-- Left Column: Identity, Staggered Headline & Actions -->
           <div class="hero-content-col">
-            <div class="hero-telemetry-badge">
-              <span class="pulse-dot"></span>
-              <span>SYSTEM ONLINE // USER: RAGHVENDRA</span>
+            <div class="hero-status-pill hero-enter" style="--enter-delay: 0.04s;">
+              <span class="status-pulse" aria-hidden="true"></span>
+              <span>Aspiring Software Engineer</span>
+              <span class="pill-sep">•</span>
+              <span class="pill-highlight">Open to Opportunities</span>
             </div>
 
-            <h1 class="hero-name">RAGHVENDRA</h1>
-            
-            <div class="hero-role">
-              <span>BCA STUDENT</span>
-              <span class="text-muted">•</span>
-              <span>FRONTEND DEVELOPER</span>
-              <span class="text-muted">•</span>
-              <span>ASPIRING SOFTWARE ENGINEER</span>
+            <div class="hero-identity hero-enter" style="--enter-delay: 0.08s;">
+              <span class="hero-fullname">Raghvendra Pratap Singh</span>
+              <span class="hero-roles-line">Student <span class="role-sep">|</span> Frontend Developer <span class="role-sep">|</span> Problem Solver</span>
             </div>
 
-            <h2 class="hero-headline">
-              I build. I solve. <span class="highlight">I keep learning.</span>
-            </h2>
+            <h1 class="hero-headline hero-enter" style="--enter-delay: 0.12s;" data-kinetic-text aria-label="Turning Ideas Into Intelligent Digital Experiences.">
+              <span class="reveal-line" aria-hidden="true">Turning <span class="kt-shape kt-starburst"><svg viewBox="0 0 36 36" fill="none"><path d="M18 2v32M2 18h32M6.7 6.7l22.6 22.6M29.3 6.7L6.7 29.3" stroke="url(#ktEm)" stroke-width="3.2" stroke-linecap="round"/><defs><linearGradient id="ktEm" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#6EE7B7"/><stop offset="1" stop-color="#10B981"/></linearGradient></defs></svg></span><span class="kt-shape kt-wave"><svg viewBox="0 0 46 36" fill="none"><rect x="2" y="3" width="16" height="30" rx="8" fill="#065F46" opacity=".65"/><rect x="10" y="3" width="16" height="30" rx="8" fill="#10B981" opacity=".78"/><rect x="18" y="3" width="16" height="30" rx="8" fill="#34D399" opacity=".9"/><rect x="26" y="3" width="16" height="30" rx="8" fill="#A7F3D0"/></svg></span> Ideas <span class="kt-shape kt-diamond"><svg viewBox="0 0 34 34" fill="none"><path d="M17 2L32 17L17 32L2 17L17 2Z" fill="url(#ktDi)"/><defs><linearGradient id="ktDi" x1="2" y1="2" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#A7F3D0"/><stop offset="1" stop-color="#10B981"/></linearGradient></defs></svg></span> Into</span>
+              <span class="reveal-line" aria-hidden="true"><span class="kt-shape kt-pills"><svg viewBox="0 0 26 36" fill="none"><circle cx="13" cy="10" r="8" fill="url(#ktAm1)"/><circle cx="13" cy="26" r="8" fill="url(#ktAm2)"/><defs><linearGradient id="ktAm1" x1="5" y1="2" x2="21" y2="18" gradientUnits="userSpaceOnUse"><stop stop-color="#FDE68A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient><linearGradient id="ktAm2" x1="5" y1="18" x2="21" y2="34" gradientUnits="userSpaceOnUse"><stop stop-color="#FBBF24"/><stop offset="1" stop-color="#EA580C"/></linearGradient></defs></svg></span> <span class="gradient-text">Intelligent</span> <span class="kt-shape kt-pills"><svg viewBox="0 0 54 36" fill="none"><rect x="2" y="3" width="32" height="14" rx="7" fill="url(#ktAm3)"/><rect x="18" y="19" width="34" height="14" rx="7" fill="url(#ktAm4)"/><circle cx="44" cy="10" r="7" fill="#FDE68A"/><circle cx="9" cy="26" r="7" fill="#FB923C"/><defs><linearGradient id="ktAm3" x1="2" y1="3" x2="34" y2="17" gradientUnits="userSpaceOnUse"><stop stop-color="#F59E0B"/><stop offset="1" stop-color="#FDE68A"/></linearGradient><linearGradient id="ktAm4" x1="18" y1="19" x2="52" y2="33" gradientUnits="userSpaceOnUse"><stop stop-color="#EA580C"/><stop offset="1" stop-color="#FBBF24"/></linearGradient></defs></svg></span> Digital</span>
+              <span class="reveal-line" aria-hidden="true"><span class="kt-shape kt-orb"><svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" fill="url(#ktOrb)"/><defs><radialGradient id="ktOrb" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(12 11) rotate(50) scale(22)"><stop stop-color="#A7F3D0"/><stop offset=".55" stop-color="#34D399"/><stop offset="1" stop-color="#065F46"/></radialGradient></defs></svg></span> <span class="gradient-text">Experiences.</span> <span class="kt-shape kt-smiley"><svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15.5" stroke="#FBBF24" stroke-width="2.2"/><path d="M13 13v3.5M23 13v3.5" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/><path d="M11.5 21.5c1.8 3.2 4.3 4.5 6.5 4.5s4.7-1.3 6.5-4.5" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/></svg></span></span>
+            </h1>
 
-            <p class="hero-description">
-              Passionate BCA student and aspiring software developer focused on frontend development, programming, databases, and problem solving.
+            <p class="hero-description hero-enter" style="--enter-delay: 0.16s;">
+              I build modern digital experiences, explore technology, solve problems, and continuously transform ideas into meaningful solutions.
             </p>
 
-            <div class="hero-cta-group">
-              <a href="#projects" class="btn btn-primary" id="hero-btn-projects">
-                <span>EXPLORE PROJECTS</span>
-                <span class="font-mono">↓</span>
+            <div class="hero-cta-group hero-enter" style="--enter-delay: 0.2s;">
+              <a href="#projects" class="btn btn-primary magnetic-btn" id="hero-btn-projects">
+                <span>Explore Projects</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
               </a>
-              <a href="https://github.com/raghvendra-13" target="_blank" rel="noopener noreferrer" class="btn btn-cyber" id="hero-btn-github">
-                <span>GITHUB</span>
-                <span class="font-mono">↗</span>
+
+              <a href="#resume-placeholder" class="btn btn-glass magnetic-btn" id="hero-btn-resume" download>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Resume</span>
               </a>
-              <a href="#contact" class="btn btn-outline" id="hero-btn-contact">
-                <span>CONTACT</span>
-              </a>
+
+              <div class="hero-social-pills">
+                <a href="https://github.com/raghvendra-13" target="_blank" rel="noopener noreferrer" class="social-icon-btn magnetic-btn" id="hero-btn-github" aria-label="GitHub Profile" title="GitHub">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                </a>
+                <a href="https://linkedin.com/in/YOUR-LINKEDIN-USERNAME" target="_blank" rel="noopener noreferrer" class="social-icon-btn magnetic-btn" id="hero-btn-linkedin" aria-label="LinkedIn Profile" title="LinkedIn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                  </svg>
+                </a>
+              </div>
             </div>
 
-            <div class="hero-quick-status">
+            <div class="hero-quick-status hero-enter" style="--enter-delay: 0.24s;">
               <div class="status-micro-item">
-                <span class="text-cyan font-mono">&gt; STATUS:</span>
-                <span class="val">Building &amp; Learning</span>
+                <span class="micro-label">PRIMARY FOCUS</span>
+                <span class="micro-val">Python &amp; Frontend</span>
               </div>
               <div class="status-micro-item">
-                <span class="text-cyan font-mono">&gt; FOCUS:</span>
-                <span class="val">Frontend &amp; Python</span>
+                <span class="micro-label">ACADEMIC TRACK</span>
+                <span class="micro-val">BCA Undergraduate</span>
               </div>
               <div class="status-micro-item">
-                <span class="text-cyan font-mono">&gt; CURRICULUM:</span>
-                <span class="val">BCA Degree</span>
-              </div>
-              <div class="status-micro-item">
-                <span class="text-cyan font-mono">&gt; GOAL:</span>
-                <span class="val">Software Engineer</span>
+                <span class="micro-label">ASPIRATION</span>
+                <span class="micro-val">Software Engineer</span>
               </div>
             </div>
           </div>
 
-          <!-- Right Column: Interactive Terminal & Code Inspector -->
-          <div class="hero-terminal-col">
-            <div class="terminal-card" id="main-terminal">
-              
+          <!-- Right Column: Interactive Developer Studio (3D Core + Code + Terminal) -->
+          <div class="hero-terminal-col hero-enter" style="--enter-delay: 0.14s;">
+            <div class="terminal-card studio-window" id="main-terminal">
+
               <div class="terminal-header">
-                <div class="terminal-dots">
+                <div class="terminal-dots" aria-hidden="true">
                   <span class="t-dot red"></span>
                   <span class="t-dot yellow"></span>
                   <span class="t-dot green"></span>
                 </div>
 
-                <div class="terminal-tabs">
-                  <button class="terminal-tab-btn active" data-tab="terminal">
-                    <span class="font-mono">$_</span>
+                <div class="terminal-tabs" role="tablist" aria-label="Developer Studio Views">
+                  <button class="terminal-tab-btn active" data-tab="spatial3d" role="tab" aria-selected="true">
+                    <span class="tab-glyph">◈</span>
+                    <span>3D Core</span>
+                  </button>
+                  <button class="terminal-tab-btn" data-tab="inspector" role="tab" aria-selected="false">
+                    <span class="tab-glyph">{ }</span>
+                    <span>engineer.py</span>
+                  </button>
+                  <button class="terminal-tab-btn" data-tab="terminal" role="tab" aria-selected="false">
+                    <span class="tab-glyph">$_</span>
                     <span>Terminal</span>
                   </button>
-                  <button class="terminal-tab-btn" data-tab="inspector">
-                    <span class="font-mono">{ }</span>
-                    <span>Profile.ts</span>
-                  </button>
-                  <button class="terminal-tab-btn" data-tab="diagnostics">
-                    <span class="font-mono">⚡</span>
-                    <span>Diagnostics</span>
+                  <button class="terminal-tab-btn" data-tab="diagnostics" role="tab" aria-selected="false">
+                    <span class="tab-glyph">◎</span>
+                    <span>System</span>
                   </button>
                 </div>
               </div>
 
-              <!-- Tab 1: Terminal Shell -->
-              <div class="terminal-body terminal-tab-content active" id="tab-content-terminal">
+              <!-- Tab 0: 3D Interactive Spatial Crystal -->
+              <div class="terminal-body terminal-tab-content active" id="tab-content-spatial3d" role="tabpanel">
+                <div class="studio-canvas-badge font-mono">
+                  <span class="badge-dot"></span>
+                  <span>INTERACTIVE MESH // 60 FPS</span>
+                </div>
+                <div class="hero-3d-container" id="hero-3d-container"></div>
+                <div class="hero-3d-hint">
+                  <span>Move cursor to orbit • Click core to pulse</span>
+                </div>
+              </div>
+
+              <!-- Tab 1: engineer.py Interactive Code Window -->
+              <div class="terminal-body terminal-tab-content" id="tab-content-inspector" role="tabpanel">
+                <div class="code-window-bar">
+                  <span class="font-mono code-filename">~/raghvendra/engineer.py</span>
+                  <button class="code-copy-btn font-mono" id="copy-code-snippet-btn" type="button">Copy</button>
+                </div>
+                <pre class="code-block" id="hero-code-block"><span class="ln">01</span> <span class="kw">class</span> <span class="cls">SoftwareEngineer</span>:
+<span class="ln">02</span>     <span class="kw">def</span> <span class="fn">__init__</span>(<span class="arg">self</span>):
+<span class="ln">03</span>         <span class="arg">self</span>.name = <span class="str">"Raghvendra Pratap Singh"</span>
+<span class="ln">04</span>         <span class="arg">self</span>.degree = <span class="str">"BCA Student"</span>
+<span class="ln">05</span>         <span class="arg">self</span>.role = <span class="str">"Frontend Developer &amp; Problem Solver"</span>
+<span class="ln">06</span>         <span class="arg">self</span>.primary_interest = <span class="hl">"Python"</span>
+<span class="ln">07</span>         <span class="arg">self</span>.stack = {
+<span class="ln">08</span>             <span class="str">"languages"</span>: [<span class="str">"Python"</span>, <span class="str">"Java"</span>, <span class="str">"JavaScript"</span>],
+<span class="ln">09</span>             <span class="str">"frontend"</span>: [<span class="str">"HTML5"</span>, <span class="str">"CSS3"</span>, <span class="str">"Modern UI"</span>],
+<span class="ln">10</span>             <span class="str">"core"</span>: [<span class="str">"Databases"</span>, <span class="str">"Git"</span>, <span class="str">"GitHub"</span>]
+<span class="ln">11</span>         }
+<span class="ln">12</span> 
+<span class="ln">13</span>     <span class="kw">def</span> <span class="fn">build_solution</span>(<span class="arg">self</span>, idea):
+<span class="ln">14</span>         <span class="kw">return</span> <span class="fn">craft_clean_experience</span>(idea, curiosity=<span class="num">True</span>)
+<span class="ln">15</span> 
+<span class="ln">16</span> <span class="cm"># Goal: Aspiring Software Engineer ready to build &amp; learn</span></pre>
+              </div>
+
+              <!-- Tab 2: Interactive Terminal Shell -->
+              <div class="terminal-body terminal-tab-content" id="tab-content-terminal" role="tabpanel">
                 <div class="terminal-history" id="terminal-history"></div>
 
                 <div class="terminal-input-row">
@@ -194,154 +250,186 @@
                     type="text"
                     id="terminal-input"
                     class="terminal-input"
-                    placeholder="type 'help' or try quick chips..."
+                    placeholder="type 'help' or click a command..."
                     autocomplete="off"
                     spellcheck="false"
                     aria-label="Terminal command input"
                   />
-                  <span class="terminal-cursor-char"></span>
+                  <span class="terminal-cursor-char" aria-hidden="true"></span>
                 </div>
               </div>
 
-              <!-- Tab 2: Profile.ts Inspector -->
-              <div class="terminal-body terminal-tab-content" id="tab-content-inspector">
-                <pre style="color: var(--text-secondary);"><span class="cmd-cyan">interface</span> <span class="cmd-highlight">DeveloperProfile</span> {
-  name: <span class="text-cyan">"Raghvendra"</span>;
-  degree: <span class="text-cyan">"BCA Student"</span>;
-  role: <span class="text-cyan">"Frontend Developer • Aspiring Software Engineer"</span>;
-  personality: [
-    <span class="text-cyan">"Realistic"</span>,
-    <span class="text-cyan">"Confident"</span>,
-    <span class="text-cyan">"Humorous"</span>,
-    <span class="text-cyan">"Curious about tech"</span>,
-    <span class="text-cyan">"Problem-solving oriented"</span>
-  ];
-  coreStack: {
-    frontend: [<span class="text-cyan">"HTML"</span>, <span class="text-cyan">"CSS"</span>, <span class="text-cyan">"JavaScript"</span>];
-    programming: [<span class="text-cyan">"Python"</span>, <span class="text-cyan">"Java"</span>];
-    systems: [<span class="text-cyan">"Databases"</span>, <span class="text-cyan">"Git"</span>, <span class="text-cyan">"GitHub"</span>, <span class="text-cyan">"APIs"</span>];
-  };
-  goal: <span class="text-cyan">"Software Engineer with strong coding skills"</span>;
-}
-
-<span class="cmd-dim">// Ready for internships &amp; collaborative engineering projects</span>
-<span class="cmd-cyan">export default</span> DeveloperProfile;</pre>
-              </div>
-
               <!-- Tab 3: System Diagnostics -->
-              <div class="terminal-body terminal-tab-content" id="tab-content-diagnostics">
-                <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                  <div class="cmd-cyan">[ RAGHVENDRA.OS DIAGNOSTICS ]</div>
-                  <div>● Core Engine: <span class="cmd-highlight">Modular ES6+ / Native DOM</span></div>
-                  <div>● Rendering Mode: <span class="cmd-green">Hardware Accelerated 60 FPS</span></div>
-                  <div>● Active Modules: <span class="cmd-highlight">Terminal, 3D Physics, Canvas Constellation, Audio Synths</span></div>
-                  <div>● Network Status: <span class="cmd-green">100% Latency Optimal (Local Zero-Delay)</span></div>
-                  <div>● Secret Protocol: <span class="cmd-dim">Type 'sudo hire raghvendra' in terminal</span></div>
-                  <div>● Easter Egg: <span class="cmd-dim">Type 'matrix' to toggle cyber matrix rain</span></div>
+              <div class="terminal-body terminal-tab-content" id="tab-content-diagnostics" role="tabpanel">
+                <div class="diagnostics-list">
+                  <div class="diag-title font-mono">RAGHVENDRA.OS // TELEMETRY</div>
+                  <div class="diag-row"><span class="diag-key">Architecture</span><span class="diag-val">Modular ES6+ / Native DOM</span></div>
+                  <div class="diag-row"><span class="diag-key">Visual Core</span><span class="diag-val text-highlight">Spatial 3D Canvas • 60 FPS</span></div>
+                  <div class="diag-row"><span class="diag-key">Color System</span><span class="diag-val">Carbon #070709 • Emerald / Amber</span></div>
+                  <div class="diag-row"><span class="diag-key">Cloud Layer</span><span class="diag-val">Firebase Firestore + Edge API</span></div>
+                  <div class="diag-row"><span class="diag-key">Easter Egg</span><span class="diag-val">Try 'sudo hire raghvendra'</span></div>
                 </div>
               </div>
 
               <!-- Quick Command Chips Bar -->
               <div class="terminal-quick-chips">
-                <span class="chip-label">Quick Run:</span>
+                <span class="chip-label">Run:</span>
+                <button class="cmd-chip" data-cmd="3d">3d</button>
                 <button class="cmd-chip" data-cmd="help">help</button>
                 <button class="cmd-chip" data-cmd="about">about</button>
                 <button class="cmd-chip" data-cmd="skills">skills</button>
                 <button class="cmd-chip" data-cmd="projects">projects</button>
-                <button class="cmd-chip" data-cmd="status">status</button>
                 <button class="cmd-chip" data-cmd="sudo hire raghvendra">sudo hire</button>
-                <button class="cmd-chip" data-cmd="joke">joke</button>
-                <button class="cmd-chip" data-cmd="matrix">matrix</button>
-                <button class="cmd-chip" data-cmd="reboot">reboot</button>
                 <button class="cmd-chip" data-cmd="clear">clear</button>
               </div>
             </div>
           </div>
 
         </div>
+
+        <!-- Hero Interactive Field Manuals Showcase (ThreeUI BestsellersBookShowcase) -->
+        <div class="hero-book-showcase hero-enter" id="hero-book-showcase" style="--enter-delay: 0.3s;">
+          <div class="hero-book-header">
+            <div class="hero-book-title-group">
+              <span class="hero-book-kicker font-mono">INTERACTIVE FIELD LIBRARY // THREEUI</span>
+              <h2 class="hero-book-title">Tools for Thought — AI Engineering Field Manuals</h2>
+            </div>
+            <div class="hero-book-controls">
+              <span class="hero-book-spec font-mono hide-mobile">Newsreader &middot; #7AC290</span>
+              <span class="shader-state-pill font-mono state-loading" id="book-state-pill">LOADING</span>
+              <button class="btn btn-glass btn-sm" id="book-expand-btn" type="button">Expand Library</button>
+            </div>
+          </div>
+
+          <div class="shader-frame hero-book-frame" id="book-showcase-frame"></div>
+
+          <div class="hero-book-footer font-mono">
+            <span>Interactive: Hover a manual for parallax depth &middot; Click any volume to read field notes &amp; prompts</span>
+            <span>BestsellersBookShowcase &middot; Codex / Claude Code / Cursor</span>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- =========================================================================
-         4. ABOUT SECTION & DEVELOPER STATUS BOARD
+         3. ABOUT SECTION & DEVELOPER PROFILE
          ========================================================================= -->
     <section class="section" id="about">
       <div class="container">
-        
+
         <div class="section-header reveal">
-          <span class="section-tag">01 // IDENTITY &amp; PHILOSOPHY</span>
-          <h2 class="section-title">About Raghvendra</h2>
+          <span class="section-tag">01 // ABOUT ME</span>
+          <h2 class="section-title">Engineering with curiosity &amp; purpose</h2>
           <p class="section-subtitle">
-            Grounding core computer science concepts with hands-on development and a curiosity for practical engineering.
+            Bridging Bachelor of Computer Applications fundamentals with hands-on frontend craft, Python exploration, and practical problem-solving.
           </p>
         </div>
 
         <div class="about-grid">
-          
-          <!-- Left: Foundation Bio & Philosophy Pillars -->
-          <div class="glass-card reveal delay-1">
+
+          <!-- Left: Narrative & Engineering Philosophy -->
+          <div class="glass-card about-main-card reveal delay-1">
             <div class="card-shine"></div>
-            
+
+            <div class="about-lead-badge font-mono">
+              <span class="text-cyan">&gt;_</span> BCA STUDENT • ASPIRING SOFTWARE ENGINEER
+            </div>
+
             <p class="about-bio-text">
-              "I'm Raghvendra, a BCA student and aspiring software engineer who enjoys building things, solving problems, and continuously improving my coding skills."
+              I'm <strong class="text-primary">Raghvendra Pratap Singh</strong>, a passionate BCA student interested in programming, frontend development, software engineering, and structured problem-solving.
             </p>
 
-            <p class="about-bio-text" style="font-size: 0.95rem; color: var(--text-muted);">
-              Passionate BCA student and aspiring software developer with a strong foundation in core computer science concepts, object-oriented programming, and web development. Interested in building practical projects, improving problem-solving skills, and continuously learning new technologies.
+            <p class="about-bio-secondary">
+              My programming journey started with curiosity about how software works under the hood—and evolved into building responsive web interfaces, exploring <span class="text-highlight">Python</span> algorithms and security heuristics, working with databases, and collaborating on hackathon builds. I believe great engineers are shaped by curiosity, consistent practice, and solving real-world problems one clean commit at a time.
             </p>
 
-            <h3 style="font-size: 1.1rem; margin-top: 1.75rem; margin-bottom: 0.5rem; color: #fff;">
-              Development Philosophy
-            </h3>
-
+            <h3 class="about-subheading">Core Engineering Principles</h3>
             <div class="about-pillars-grid" id="about-pillars"></div>
           </div>
 
-          <!-- Right: Real-time Developer Status Panel -->
-          <div class="glass-card status-panel-card reveal delay-2">
-            <div class="card-shine"></div>
-
-            <div class="panel-header-badge">
-              <span class="panel-title">CURRENT DEVELOPER STATUS</span>
-              <span class="pulse-dot"></span>
+          <!-- Right: Python Emphasis + Developer Status Telemetry -->
+          <div class="about-side-stack">
+            <div class="glass-card python-spotlight-card reveal delay-2">
+              <div class="card-shine"></div>
+              <div class="spotlight-header">
+                <div class="spotlight-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2c-2.5 0-4.5 1-4.5 3v2.5h4.5v1H6c-2 0-3.5 1.5-3.5 4s1.5 4 3.5 4h2v-2.5c0-1.8 1.5-3 3.5-3h4c1.5 0 2.5-1 2.5-2.5V5c0-2-2-3-6-3z"></path>
+                    <path d="M12 22c2.5 0 4.5-1 4.5-3v-2.5H12v-1h6c2 0 3.5-1.5 3.5-4s-1.5-4-3.5-4h-2v2.5c0 1.8-1.5 3-3.5 3h-4c-1.5 0-2.5 1-2.5 2.5V19c0 2 2 3 6 3z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <span class="spotlight-kicker font-mono">PRIMARY LANGUAGE INTEREST</span>
+                  <h3 class="spotlight-title">Python &amp; Problem Solving</h3>
+                </div>
+              </div>
+              <p class="spotlight-desc">
+                Python is at the core of my algorithmic exploration—from string normalization and regex pipelines to spam &amp; threat pattern analysis.
+              </p>
+              <div class="spotlight-code-pill font-mono">
+                <span class="text-highlight">def</span> solve(problem): <span class="text-muted">return</span> iterate(clean_logic)
+              </div>
             </div>
 
-            <div class="status-rows" id="status-panel-rows"></div>
+            <div class="glass-card status-panel-card reveal delay-3">
+              <div class="card-shine"></div>
 
-            <div class="status-note-box">
-              <span class="text-cyan font-mono">&gt; PHILOSOPHY:</span>
-              Realistic, confident, and constantly refining problem-solving and software engineering fundamentals.
-            </div>
+              <div class="panel-header-badge">
+                <span class="panel-title">LIVE DEVELOPER SNAPSHOT</span>
+                <span class="pulse-dot" aria-hidden="true"></span>
+              </div>
 
-            <div style="background: rgba(0,0,0,0.25); border-radius: 8px; padding: 1rem; border: 1px solid var(--border-subtle);">
-              <div class="font-mono text-cyan" style="font-size: 0.78rem; margin-bottom: 0.35rem;">// HUMOR SNIPPET</div>
-              <div class="font-mono text-muted" style="font-size: 0.8rem; line-height: 1.5;">
-                "BUGS: They're features until proven otherwise. 🐞"
+              <div class="status-rows" id="status-panel-rows"></div>
+
+              <div class="status-note-box">
+                <span class="text-cyan font-mono">&gt; MINDSET:</span>
+                <span>Always learning, debugging thoughtfully, and building software that solves genuine problems.</span>
               </div>
             </div>
           </div>
 
         </div>
 
+        <!-- Hero Interactive Field Manuals Showcase (ThreeUI BestsellersBookShowcase) -->
+        <div class="hero-book-showcase hero-enter" id="hero-book-showcase" style="--enter-delay: 0.3s;">
+          <div class="hero-book-header">
+            <div class="hero-book-title-group">
+              <span class="hero-book-kicker font-mono">INTERACTIVE FIELD LIBRARY // THREEUI</span>
+              <h2 class="hero-book-title">Tools for Thought — AI Engineering Field Manuals</h2>
+            </div>
+            <div class="hero-book-controls">
+              <span class="hero-book-spec font-mono hide-mobile">Newsreader &middot; #7AC290</span>
+              <span class="shader-state-pill font-mono state-loading" id="book-state-pill">LOADING</span>
+              <button class="btn btn-glass btn-sm" id="book-expand-btn" type="button">Expand Library</button>
+            </div>
+          </div>
+
+          <div class="shader-frame hero-book-frame" id="book-showcase-frame"></div>
+
+          <div class="hero-book-footer font-mono">
+            <span>Interactive: Hover a manual for parallax depth &middot; Click any volume to read field notes &amp; prompts</span>
+            <span>BestsellersBookShowcase &middot; Codex / Claude Code / Cursor</span>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- =========================================================================
-         5. SKILLS SECTION & INTERACTIVE GAUGES
+         4. SKILLS SECTION & INTERACTIVE FILTERS
          ========================================================================= -->
     <section class="section" id="skills">
       <div class="container">
-        
+
         <div class="section-header reveal">
-          <span class="section-tag">02 // TECHNICAL COMPETENCIES</span>
+          <span class="section-tag">02 // TECHNICAL ARSENAL</span>
           <h2 class="section-title">Skills &amp; Technologies</h2>
           <p class="section-subtitle">
-            Honest, discrete competency levels reflecting active coursework, programming practice, and hands-on building.
+            Core programming languages, frontend web technologies, and engineering fundamentals—with honest competency levels grounded in coursework and real projects.
           </p>
         </div>
 
         <!-- Filter Bar -->
-        <div class="skills-filter-bar reveal" id="skills-filter-bar"></div>
+        <div class="skills-filter-bar reveal" id="skills-filter-bar" role="tablist" aria-label="Skill categories"></div>
 
         <!-- Skills Cards Grid -->
         <div class="skills-grid" id="skills-container"></div>
@@ -350,137 +438,235 @@
     </section>
 
     <!-- =========================================================================
-         6. PROJECTS SECTION & 3D TILT CARDS
+         5. PROJECTS SECTION & CASE STUDY MODAL
          ========================================================================= -->
     <section class="section" id="projects">
       <div class="container">
-        
+
         <div class="section-header reveal">
-          <span class="section-tag">03 // FEATURED PROJECTS &amp; CODE</span>
+          <span class="section-tag">03 // FEATURED WORK</span>
           <h2 class="section-title">Projects Showcase</h2>
           <p class="section-subtitle">
-            Practical development projects designed around healthcare accessibility, digital security, and algorithm research.
+            Real student and hackathon projects spanning smart healthcare interfaces, spam email/call/threat detection in Python, and ongoing full-stack builds.
           </p>
         </div>
 
         <!-- Projects Cards Grid -->
         <div class="projects-grid" id="projects-container"></div>
 
+        <!-- Featured ThreeUI Interactive 3D & Shader Lab -->
+        <div class="shader-lab-grid">
+          <div class="shader-showcase-block reveal" id="shader-showcase">
+            <div class="shader-showcase-header">
+              <div>
+                <span class="shader-kicker font-mono">3D GLSL // THREE.JS R180</span>
+                <h3 class="shader-showcase-title">The Ashen One — Holographic Relic</h3>
+                <p class="shader-showcase-desc">
+                  Real-time Three.js r180 + custom GLSL holographic card beside a candlelit sword shrine.
+                </p>
+              </div>
+              <div class="shader-showcase-controls">
+                <span class="shader-state-pill font-mono state-loading" id="holo-state-pill">LOADING</span>
+                <button class="btn btn-glass btn-sm" id="holo-replay-btn" type="button">
+                  <span>Replay Load</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="shader-frame shader-lab-frame" id="holo-shader-frame"></div>
+
+            <div class="shader-showcase-footer font-mono">
+              <span>Hover to tilt &middot; Drag to orbit &middot; Double-click / [F] to flip</span>
+              <span>ashen-one</span>
+            </div>
+          </div>
+
+          <div class="shader-showcase-block reveal delay-1" id="bestseller-books-showcase">
+            <div class="shader-showcase-header">
+              <div>
+                <span class="shader-kicker font-mono">CSS 3D + VIDEO // THREEUI</span>
+                <h3 class="shader-showcase-title">Bestseller Books — 3D Volumes</h3>
+                <p class="shader-showcase-desc">
+                  Three-dimensional field manuals with animated cover video, layered paper edges, and gently opening cover.
+                </p>
+              </div>
+              <div class="shader-showcase-controls">
+                <span class="shader-state-pill font-mono state-loading" id="bestseller-books-pill">LOADING</span>
+              </div>
+            </div>
+
+            <div class="shader-frame shader-lab-frame" id="bestseller-books-frame"></div>
+
+            <div class="shader-showcase-footer font-mono">
+              <span>Drag to rotate &middot; Click cover to open &middot; Switch editions below</span>
+              <span>BestsellerBooks</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Integrated GitHub Activity & Repositories Telemetry -->
+        <div class="github-subblock" id="github">
+          <div id="github-container"></div>
+        </div>
+
       </div>
     </section>
 
     <!-- =========================================================================
-         7. GITHUB & CONTRIBUTION SHOWCASE
+         6. EXPERIENCE & ACHIEVEMENTS TIMELINE
          ========================================================================= -->
-    <section class="section" id="github">
+    <section class="section" id="experience">
       <div class="container">
-        
+
         <div class="section-header reveal">
-          <span class="section-tag">04 // VERSION CONTROL &amp; TELEMETRY</span>
-          <h2 class="section-title">GitHub Showcase</h2>
+          <span class="section-tag">04 // JOURNEY &amp; RECOGNITION</span>
+          <h2 class="section-title">Experience &amp; Achievements</h2>
           <p class="section-subtitle">
-            Open-source repositories, commit activity stream, and version control telemetry for <span class="text-cyan font-mono">@raghvendra-13</span>.
+            Academic progression, Smart India Hackathon initiative, security research builds, and college-level recognition.
           </p>
         </div>
 
-        <div id="github-container"></div>
-
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         8. ACHIEVEMENTS SECTION (COLLEGE-LEVEL RECOGNITION)
-         ========================================================================= -->
-    <section class="section" id="achievements">
-      <div class="container">
-        
-        <div class="section-header reveal">
-          <span class="section-tag">05 // HONORS &amp; RECOGNITION</span>
-          <h2 class="section-title">Achievements</h2>
-          <p class="section-subtitle">
-            Recognitions and awards earned during academic and technical milestones.
-          </p>
+        <div class="timeline-wrapper" id="experience-timeline-wrapper">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-progress" id="timeline-progress-line"></div>
+          </div>
+          <div class="timeline-items" id="timeline-container"></div>
         </div>
 
-        <div class="achievement-showcase-card reveal" id="achievement-content"></div>
-
       </div>
     </section>
 
     <!-- =========================================================================
-         9. CONTACT & CTA SECTION
+         7. CONTACT & COLLABORATION SECTION
          ========================================================================= -->
     <section class="section" id="contact">
       <div class="container">
-        
-        <div class="contact-glass-box reveal">
-          <span class="section-tag" style="margin-bottom: 1.5rem;">06 // SECURE TRANSMISSION CHANNEL</span>
-          
-          <h2 class="contact-cta-title">
-            Let's build something <span class="text-cyan">worth debugging.</span>
-          </h2>
-          
-          <p class="contact-cta-desc">
-            Open to internships, software engineering discussions, open-source projects, and technical collaborations. Transmit a direct packet to my terminal or connect via channels.
-          </p>
 
-          <!-- Interactive Cyber Transmission Form (Google Cloud Firebase & Vercel) -->
+        <div class="section-header reveal">
+          <span class="section-tag">05 // GET IN TOUCH</span>
+          <h2 class="section-title">Let's build something meaningful</h2>
+          <p class="section-subtitle">
+            Open to software engineering internships, frontend collaborations, hackathon teams, and technical conversations.
+          </p>
+        </div>
+
+        <div class="contact-layout reveal">
+
+          <!-- Left: Collaboration Pitch & Direct Channels -->
+          <div class="glass-card contact-channels-card">
+            <div class="card-shine"></div>
+
+            <h3 class="contact-card-heading">Connect directly</h3>
+            <p class="contact-card-copy">
+              Whether you're looking for an enthusiastic BCA student and frontend developer, want to discuss Python or web engineering, or have a project idea worth exploring—my inbox is open.
+            </p>
+
+            <div class="contact-channel-list">
+              <div class="channel-item">
+                <div class="channel-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                </div>
+                <div class="channel-meta">
+                  <span class="channel-label font-mono">EMAIL</span>
+                  <span class="channel-value" id="contact-email-display">raghvendra.dev@example.com</span>
+                </div>
+                <button class="btn btn-glass btn-xs" id="copy-email-btn" type="button">Copy</button>
+              </div>
+
+              <a href="https://github.com/raghvendra-13" target="_blank" rel="noopener noreferrer" class="channel-item channel-link" id="contact-btn-gh">
+                <div class="channel-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                </div>
+                <div class="channel-meta">
+                  <span class="channel-label font-mono">GITHUB</span>
+                  <span class="channel-value">github.com/raghvendra-13</span>
+                </div>
+                <span class="channel-arrow font-mono">↗</span>
+              </a>
+
+              <a href="https://linkedin.com/in/YOUR-LINKEDIN-USERNAME" target="_blank" rel="noopener noreferrer" class="channel-item channel-link" id="contact-btn-linkedin">
+                <div class="channel-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </div>
+                <div class="channel-meta">
+                  <span class="channel-label font-mono">LINKEDIN</span>
+                  <span class="channel-value">Connect professionally</span>
+                </div>
+                <span class="channel-arrow font-mono">↗</span>
+              </a>
+            </div>
+
+            <div class="contact-resume-row">
+              <a href="#resume-placeholder" class="btn btn-glass btn-full" id="download-resume-btn" download>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download Resume (PDF)</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Cloud Contact Form -->
           <div class="transmission-hud-container">
             <div class="hud-window-bar">
-              <div class="hud-window-dots">
+              <div class="hud-window-dots" aria-hidden="true">
                 <span class="hud-dot red"></span>
                 <span class="hud-dot yellow"></span>
                 <span class="hud-dot green"></span>
               </div>
-              <div class="hud-window-title font-mono">PACKET_TRANSMITTER // SECURE_SOCKET_TLS</div>
+              <div class="hud-window-title font-mono">DIRECT_MESSAGE // SECURE_CHANNEL</div>
               <div class="hud-badge font-mono" id="tx-hud-status-badge">READY</div>
             </div>
 
             <form class="transmission-form" id="transmission-form" novalidate>
               <div class="form-grid">
                 <div class="form-group">
-                  <label for="tx-name" class="form-label font-mono"><span class="text-cyan">&gt;</span> SENDER_IDENTITY *</label>
-                  <input type="text" id="tx-name" name="name" class="cyber-input" placeholder="Your name or company handle" required autocomplete="name" />
+                  <label for="tx-name" class="form-label font-mono">Name *</label>
+                  <input type="text" id="tx-name" name="name" class="cyber-input" placeholder="Your name or organization" required autocomplete="name" />
                 </div>
                 <div class="form-group">
-                  <label for="tx-email" class="form-label font-mono"><span class="text-cyan">&gt;</span> RETURN_CHANNEL (EMAIL) *</label>
+                  <label for="tx-email" class="form-label font-mono">Email *</label>
                   <input type="email" id="tx-email" name="email" class="cyber-input" placeholder="you@domain.com" required autocomplete="email" />
                 </div>
               </div>
 
               <div class="form-group">
-                <label for="tx-subject" class="form-label font-mono"><span class="text-cyan">&gt;</span> TRANSMISSION_INTENT</label>
+                <label for="tx-subject" class="form-label font-mono">Topic</label>
                 <div class="cyber-select-wrapper">
                   <select id="tx-subject" name="subject" class="cyber-select">
-                    <option value="Internship / Full-Time Opportunity">💼 Internship / Full-Time Opportunity</option>
-                    <option value="Software Engineering Project">⚡ Software Engineering Project</option>
-                    <option value="Technical Collaboration">🤝 Technical Collaboration</option>
-                    <option value="Developer Coffee &amp; Chat">☕ Developer Coffee &amp; Chat</option>
-                    <option value="General Transmission">📡 General Transmission</option>
+                    <option value="Internship / Opportunity">Internship / Engineering Opportunity</option>
+                    <option value="Project Collaboration">Project Collaboration</option>
+                    <option value="Frontend or Python Discussion">Frontend or Python Discussion</option>
+                    <option value="General Inquiry">General Message</option>
                   </select>
                 </div>
               </div>
 
               <div class="form-group">
-                <label for="tx-message" class="form-label font-mono"><span class="text-cyan">&gt;</span> PACKET_PAYLOAD (MESSAGE) *</label>
-                <textarea id="tx-message" name="message" class="cyber-textarea" rows="4" placeholder="Type your message, role details, or collaboration inquiry here..." required></textarea>
+                <label for="tx-message" class="form-label font-mono">Message *</label>
+                <textarea id="tx-message" name="message" class="cyber-textarea" rows="4" placeholder="Tell me about your project, role, or idea..." required></textarea>
               </div>
 
               <div class="transmission-controls">
-                <button type="submit" class="btn btn-primary btn-transmit" id="tx-submit-btn">
-                  <span class="btn-tx-text font-mono">TRANSMIT PACKET</span>
-                  <span class="font-mono">⚡</span>
+                <button type="submit" class="btn btn-primary btn-transmit magnetic-btn" id="tx-submit-btn">
+                  <span class="btn-tx-text">Send Message</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
                 </button>
                 <div class="tx-backend-indicator font-mono" id="tx-backend-indicator">
-                  <span class="pulse-dot"></span>
+                  <span class="pulse-dot" aria-hidden="true"></span>
                   <span id="tx-backend-badge">BACKEND: INITIALIZING</span>
                 </div>
               </div>
 
-              <!-- Live HUD Transmission Feedback Console -->
+              <!-- Live Transmission Feedback Console -->
               <div class="hud-tx-feedback" id="hud-tx-feedback" style="display: none;">
                 <div class="hud-tx-header font-mono">
-                  <span class="text-cyan">&gt; TELEMETRY_STREAM //</span>
+                  <span class="text-cyan">&gt; TRANSMISSION_LOG</span>
                   <span id="hud-tx-log-status" class="text-cyan">IN PROGRESS</span>
                 </div>
                 <div class="hud-tx-log font-mono" id="hud-tx-log"></div>
@@ -488,33 +674,6 @@
             </form>
           </div>
 
-          <div class="contact-divider">
-            <span class="font-mono">DIRECT COMMUNICATION CHANNELS</span>
-          </div>
-
-          <div class="contact-buttons-row">
-            <a href="https://github.com/raghvendra-13" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="contact-btn-gh">
-              <span>VIEW GITHUB</span>
-              <span class="font-mono">↗</span>
-            </a>
-
-            <!-- Editable LinkedIn Link (Configured in data/profile.js) -->
-            <a href="https://linkedin.com/in/YOUR-LINKEDIN-USERNAME" target="_blank" rel="noopener noreferrer" class="btn btn-cyber" id="contact-btn-linkedin">
-              <span>CONNECT ON LINKEDIN</span>
-              <span class="font-mono">↗</span>
-            </a>
-
-            <button class="btn btn-cyber" id="copy-email-btn">
-              <span>COPY EMAIL</span>
-              <span class="font-mono">📋</span>
-            </button>
-
-            <!-- Editable Resume Download (Configured in data/profile.js) -->
-            <a href="#resume-placeholder" class="btn btn-outline" id="download-resume-btn" download>
-              <span>DOWNLOAD RESUME</span>
-              <span class="font-mono">↓</span>
-            </a>
-          </div>
         </div>
 
       </div>
@@ -522,41 +681,63 @@
   </main>
 
   <!-- =========================================================================
-       10. TELEMETRY FOOTER
+       8. MINIMAL PREMIUM FOOTER
        ========================================================================= -->
   <footer class="footer">
     <div class="container">
-      <div class="footer-content">
-        
+      <div class="footer-top">
+        <div class="footer-brand-block">
+          <div class="footer-name">Raghvendra Pratap Singh</div>
+          <p class="footer-tagline" id="footer-closing-statement">
+            Crafted with clean code, curiosity, and relentless problem-solving.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer Navigation">
+          <a href="#hero">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="footer-socials">
+          <a href="https://github.com/raghvendra-13" target="_blank" rel="noopener noreferrer" id="footer-btn-github" aria-label="GitHub">GitHub</a>
+          <a href="https://linkedin.com/in/YOUR-LINKEDIN-USERNAME" target="_blank" rel="noopener noreferrer" id="footer-btn-linkedin" aria-label="LinkedIn">LinkedIn</a>
+          <a href="mailto:raghvendra.dev@example.com" id="footer-btn-email" aria-label="Email">Email</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copyright">
+          &copy; <span id="footer-year">2026</span> Raghvendra Pratap Singh. All rights reserved.
+        </div>
+
         <div class="footer-telemetry">
           <span class="item">
-            <span class="pulse-dot"></span>
-            <span>RAGHVENDRA.OS: <span class="val">ONLINE</span></span>
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>ONLINE</span>
           </span>
           <span class="item">
-            <span>LOCAL TIME:</span>
+            <span>LOCAL</span>
             <span class="val" id="telemetry-clock">--:--:--</span>
           </span>
           <span class="item">
-            <span>SESSION UPTIME:</span>
+            <span>UPTIME</span>
             <span class="val" id="telemetry-uptime">0m 00s</span>
           </span>
           <span class="item">
-            <span>GLOBAL VISITS:</span>
+            <span>VISITS</span>
             <span class="val text-cyan font-mono" id="telemetry-visits">--</span>
           </span>
         </div>
-
-        <div class="footer-copy">
-          Designed for <span class="text-cyan">Raghvendra</span> &bull; Built with Clean Web Standards
-        </div>
-
       </div>
     </div>
   </footer>
 
   <!-- =========================================================================
-       11. PROJECT DEEP-DIVE MODAL DIALOG
+       9. PROJECT DEEP-DIVE MODAL DIALOG
        ========================================================================= -->
   <div class="modal-overlay" id="project-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
     <div class="modal-container" id="project-modal-container">
@@ -573,8 +754,8 @@
     </div>
   </div>
 
-  <!-- Toast Notification Pill for Copying -->
-  <div class="copy-feedback-toast" id="copy-toast">Copied to clipboard!</div>
+  <!-- Toast Notification Pill -->
+  <div class="copy-feedback-toast" id="copy-toast" role="status" aria-live="polite">Copied to clipboard!</div>
 
   <!-- Scripts -->
   <script type="module">

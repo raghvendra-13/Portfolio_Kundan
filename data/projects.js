@@ -2,174 +2,179 @@
  * Projects Data Configuration
  * RAGHVENDRA.OS
  * 
- * Instructions: You can easily add or edit your projects here.
- * Detailed modal contents (Problem, Solution, Architecture, etc.)
- * are structured cleanly with editable placeholders.
+ * Instructions: Add or edit projects here without touching HTML or rendering logic.
+ * Preserve honest status & links (do not set demo URLs until deployed).
  */
 
 export const projectsData = [
   {
     id: "sih-healthcare",
     title: "SIH Healthcare Application",
-    subtitle: "Modern Healthcare Web Platform",
-    tagline: "A web application designed around addressing modern healthcare challenges and workflows.",
+    subtitle: "Smart India Hackathon Healthcare Platform",
+    tagline:
+      "A smart healthcare web application built for SIH to streamline patient services, appointment workflows, and medical accessibility.",
     category: "Web Application",
-    badge: "Smart India Hackathon / College Level",
+    badge: "Smart India Hackathon • College Level",
     featured: true,
     status: "PROTOTYPE / ACADEMIC BUILD",
-    
-    // Core summary
-    description: "A comprehensive web application conceptualized for healthcare accessibility, streamlined patient services, and digital medical assistance. Developed as part of an initiative addressing real-world healthcare workflow bottlenecks.",
-    
-    // Tech tags
-    technologies: ["JavaScript", "HTML5", "CSS3", "Web APIs", "Database Systems"],
-    
-    // Metrics or Key Highlights (Honest & realistic, no fake stats)
+
+    description:
+      "A comprehensive web application conceptualized for Smart India Hackathon (SIH) focused on healthcare accessibility, streamlined patient services, and digital medical assistance to address real-world workflow bottlenecks.",
+
+    technologies: ["JavaScript", "HTML5", "CSS3", "Web APIs", "Databases"],
+
     highlights: [
       { label: "Focus", value: "Healthcare Accessibility" },
-      { label: "Architecture", value: "Modular Frontend & API Integration" },
-      { label: "Scope", value: "College / Hackathon Initiative" }
+      { label: "Architecture", value: "Modular Frontend & API Flows" },
+      { label: "Scope", value: "Smart India Hackathon Initiative" }
     ],
-    
-    // Modal Deep-Dive Sections
+
     modalData: {
-      overview: "The SIH Healthcare Application is a student-led initiative aimed at creating a modern, user-friendly digital portal for healthcare services. The project explores methods to simplify doctor-patient interactions, appointment coordination, and digital health records management.",
-      
-      // EDITABLE: Update with your exact problem statement if available
-      problem: "[Editable] Traditional healthcare access often suffers from fragmented appointment scheduling, manual paper record keeping, and lack of real-time accessibility for patients in semi-urban or rural regions.",
-      
-      // EDITABLE: Update with your exact solution details
-      solution: "[Editable] Designed a responsive web interface providing centralized access to medical resources, interactive scheduling modules, and structured health data visualization for both patients and healthcare providers.",
-      
+      overview:
+        "The SIH Healthcare Application is a student-led initiative developed around Smart India Hackathon challenges, aimed at creating an intuitive digital portal for healthcare services—simplifying doctor-patient interactions, appointment coordination, and digital health record workflows.",
+
+      problem:
+        "Traditional healthcare access often suffers from fragmented appointment scheduling, manual paper record keeping, and lack of accessible digital guidance for patients in semi-urban and rural regions.",
+
+      solution:
+        "Designed a responsive web interface providing centralized access to healthcare resources, structured patient intake and scheduling modules, and clear health service navigation for patients and providers.",
+
       architecture: [
-        "Interactive and accessible UI built with responsive semantic layouts",
-        "Client-side state management for fast form submissions and patient flows",
-        "RESTful API integration points for database persistence and notification services",
-        "Clean component separation for maintainability and future module expansions"
+        "Interactive and accessible UI built with semantic, responsive layouts",
+        "Client-side state handling for fast form validation and patient workflows",
+        "Structured API integration points for database persistence and scheduling",
+        "Modular component structure for maintainability and feature expansion"
       ],
-      
-      myRole: "Frontend Developer & UI/Logic Architect: Responsible for structuring the web interface, implementing interactive user flows, and connecting frontend views with underlying data services.",
-      
+
+      myRole:
+        "Frontend Developer & UI/Logic Architect: Structured the web interface, implemented interactive user flows, and connected frontend views with backend data services.",
+
       challenges: [
         "Designing an intuitive user experience accessible to users with varying levels of tech literacy",
-        "Structuring complex patient forms with real-time validation and error handling",
-        "Maintaining responsive performance across different screen sizes and device constraints"
+        "Structuring multi-step patient forms with clear validation and error handling",
+        "Maintaining responsive performance across desktop, tablet, and mobile viewports"
       ],
-      
-      learnings: "Deepened practical skills in asynchronous JavaScript, DOM manipulation, responsive CSS layouts, and understanding real-world software requirements under hackathon constraints."
+
+      learnings:
+        "Deepened practical skills in JavaScript, DOM manipulation, responsive CSS layouts, and translating real-world healthcare requirements into clean software under hackathon constraints."
     },
-    
-    // Links (Editable)
+
     links: {
       github: "https://github.com/raghvendra-13",
-      demo: null // Set to live URL when deployed
+      demo: null // Set to live URL only when deployed
     },
-    
+
     image: "./assets/images/healthcare_preview.jpg",
-    visualType: "healthcare" // Used by renderer for visual cyber graphic
+    visualType: "healthcare"
   },
-  
+
   {
     id: "spam-security-detection",
     title: "Spam & Security Detection System",
-    subtitle: "Multi-Vector Threat & Content Analyzer",
-    tagline: "A security-focused project exploring ways to identify spam and potentially harmful digital content.",
-    category: "Security & Algorithms",
-    badge: "Cybersecurity & Content Analysis",
+    subtitle: "Email, Call & Threat Pattern Analyzer",
+    tagline:
+      "A security-focused Python project exploring detection of spam emails, suspicious calls, and virus-related digital threats.",
+    category: "Security & Python",
+    badge: "Cybersecurity & Algorithms",
     featured: true,
     status: "ALGORITHM EXPLORATION",
-    
-    // Core summary
-    description: "A security-oriented project exploring algorithms and classification heuristics to identify spam emails, spam calls, and potentially harmful digital content before it reaches end users.",
-    
-    // Tech tags
-    technologies: ["Python", "Algorithms", "Data Processing", "Security Heuristics", "Pattern Matching"],
-    
-    // Metrics or Key Highlights
+
+    description:
+      "A defensive computing project built around Python algorithms and classification heuristics to detect spam emails, fraudulent calls, and virus-related or malicious digital content indicators before they affect users.",
+
+    technologies: ["Python", "Algorithms", "Pattern Matching", "Security Heuristics", "Data Processing"],
+
     highlights: [
-      { label: "Domain", value: "Threat & Spam Identification" },
-      { label: "Coverage", value: "Email, Calls & Malicious Patterns" },
-      { label: "Approach", value: "Rule-Based & Algorithmic Filtering" }
+      { label: "Domain", value: "Email, Call & Threat Detection" },
+      { label: "Core Stack", value: "Python & Regex Pipelines" },
+      { label: "Approach", value: "Heuristic & Rule-Based Filtering" }
     ],
-    
-    // Modal Deep-Dive Sections
+
     modalData: {
-      overview: "This project explores defensive computing techniques by analyzing text patterns, metadata indicators, and structural anomalies commonly found in fraudulent communications, phishing attempts, and unsolicited spam.",
-      
-      // EDITABLE: Update with your exact detection specifics
-      problem: "[Editable] The surge in phishing emails, fraudulent SMS/calls, and disguised malicious links requires accessible, efficient detection mechanisms that can flag suspicious signatures accurately without high computational overhead.",
-      
-      // EDITABLE: Update with your exact methodology
-      solution: "[Editable] Implemented multi-layered evaluation logic combining keyword frequency scoring, sender anomaly detection, and heuristic pattern filtering to categorize content as legitimate or suspicious.",
-      
+      overview:
+        "This project explores defensive security concepts by analyzing text signatures, metadata indicators, and structural anomalies commonly found in spam emails, fraudulent calls, phishing links, and virus-related payload patterns.",
+
+      problem:
+        "The rapid rise in spam emails, scam calls, and disguised malicious attachments requires lightweight, transparent detection logic capable of flagging suspicious signatures early.",
+
+      solution:
+        "Implemented multi-layered Python evaluation logic combining keyword frequency scoring, sender/call metadata anomaly checks, and heuristic pattern filtering to flag suspicious content.",
+
       architecture: [
-        "Text normalization, tokenization, and regular expression extraction pipelines",
-        "Heuristic scoring engine evaluating known spam indicators and malicious URL structures",
-        "Modular detector architecture allowing separate evaluation of email headers, call patterns, and message bodies",
-        "Extensible design prepared for machine learning model integration"
+        "Text normalization, tokenization, and regular expression signature extraction in Python",
+        "Heuristic scoring engine evaluating spam indicators, suspicious call patterns, and malicious file/URL traits",
+        "Modular analyzer structure separating email body inspection, call metadata evaluation, and threat checks",
+        "Extensible pipeline prepared for future machine learning classifier integration"
       ],
-      
-      myRole: "Developer & Algorithm Researcher: Researched spam patterns, implemented text analysis routines in Python, and developed evaluation logic for classification testing.",
-      
+
+      myRole:
+        "Developer & Algorithm Researcher: Researched spam and threat patterns, implemented text and signature analysis routines in Python, and tested classification heuristics.",
+
       challenges: [
-        "Handling edge cases where spam content mimics legitimate administrative communication",
-        "Balancing detection sensitivity to minimize false positives",
-        "Optimizing string processing algorithms for speedy evaluation"
+        "Handling edge cases where spam mimics legitimate administrative messages",
+        "Calibrating scoring thresholds to reduce false positives",
+        "Keeping string and pattern-matching evaluation fast on varied inputs"
       ],
-      
-      learnings: "Gained valuable experience in Python data structures, regular expressions, algorithm design, defensive security principles, and computational problem solving."
+
+      learnings:
+        "Strengthened Python programming, regular expressions, algorithmic problem solving, and foundational defensive cybersecurity thinking."
     },
-    
-    // Links (Editable)
+
     links: {
       github: "https://github.com/raghvendra-13",
       demo: null
     },
-    
+
     image: "./assets/images/security_preview.jpg",
     visualType: "security"
   },
-  
+
   {
     id: "future-in-progress",
     title: "Next Project In Development",
     subtitle: "Active Coding & Architecture Lab",
-    tagline: "Continuously prototyping new tools, web applications, and problem-solving experiments.",
+    tagline:
+      "Continuously prototyping new web applications, Python utilities, and full-stack problem-solving experiments.",
     category: "Active Development",
-    badge: "Incoming Project",
+    badge: "College & Personal Lab",
     featured: false,
     status: "IN PROGRESS",
-    
-    description: "An active slot for upcoming software engineering projects. Currently experimenting with full-stack web architectures, database design, and algorithmic problem solving.",
-    
-    technologies: ["Python", "JavaScript", "SQL", "Git", "REST APIs"],
-    
+
+    description:
+      "An active engineering workspace for upcoming BCA and independent software projects—exploring full-stack web architectures, relational database design, and practical Python automation.",
+
+    technologies: ["Python", "JavaScript", "Databases", "Git", "REST APIs"],
+
     highlights: [
       { label: "Status", value: "Active Development" },
-      { label: "Focus", value: "Full-Stack & Systems" },
-      { label: "Target", value: "Open Source / Portfolio" }
+      { label: "Focus", value: "Full-Stack & Python Systems" },
+      { label: "Target", value: "Open Source / GitHub" }
     ],
-    
+
     modalData: {
-      overview: "This slot is reserved for Raghvendra's next major development project. As coursework and independent problem-solving projects progress, detailed architecture and live repositories will be populated here.",
-      problem: "[Editable] Add your next project problem statement here.",
-      solution: "[Editable] Add your solution details here.",
+      overview:
+        "This slot tracks ongoing coursework builds and independent coding experiments as they evolve into full open-source repositories.",
+      problem:
+        "Bridging core computer science theory with production-grade full-stack architectures and automated workflows.",
+      solution:
+        "Iterative prototyping with clean version control, structured database schemas, and modular JavaScript/Python components.",
       architecture: [
-        "[Editable] Architectural highlight 1",
-        "[Editable] Architectural highlight 2"
+        "Modular frontend interfaces paired with structured RESTful API contracts",
+        "Normalized relational database design and clean query layers"
       ],
-      myRole: "[Editable] Describe your role and core contributions.",
+      myRole: "Solo Developer — designing architecture, writing code, and testing edge cases.",
       challenges: [
-        "[Editable] Challenges encountered and how you solved them."
+        "Balancing clean software architecture with rapid prototyping during academic sprints"
       ],
-      learnings: "[Editable] Key takeaways and technical growth."
+      learnings:
+        "Continuous growth in software design, debugging, and end-to-end engineering."
     },
-    
+
     links: {
       github: "https://github.com/raghvendra-13",
       demo: null
     },
-    
+
     image: null,
     visualType: "lab"
   }

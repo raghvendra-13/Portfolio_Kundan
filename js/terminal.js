@@ -154,14 +154,18 @@ Type <span class="cmd-cyan">'help'</span> to see available commands or click qui
     });
   });
 
-  // Tab Header Switching (Terminal vs Profile.ts vs Diagnostics)
+  // Tab Header Switching (3D Core vs engineer.py vs Terminal vs System)
   tabBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const targetTab = btn.getAttribute("data-tab");
-      tabBtns.forEach((b) => b.classList.remove("active"));
+      tabBtns.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
       tabContents.forEach((c) => c.classList.remove("active"));
 
       btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
       const targetContent = document.getElementById(`tab-content-${targetTab}`);
       if (targetContent) targetContent.classList.add("active");
 

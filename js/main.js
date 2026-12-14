@@ -5,8 +5,15 @@
 
 import { profileData } from "../data/profile.js";
 import { initBackground } from "./background.js";
+import { initFlowFieldBackground } from "./flow-field-bg.js";
 import { initCustomCursor } from "./cursor.js";
+import { init3DScene } from "./three-scene.js";
+import { init3DCardTilt } from "./tilt3d.js";
 import { initBootSequence } from "./boot.js";
+import { initKineticText } from "./kinetic-text.js";
+import { initBookShowcase } from "./book-showcase.js";
+import { initHoloCard } from "./holo-card.js";
+import { initBestsellerBooks } from "./bestseller-books.js";
 import { initTerminal } from "./terminal.js";
 import { initSkills } from "./skills.js";
 import { initProjects } from "./projects.js";
@@ -15,38 +22,46 @@ import { initNavigation } from "./navigation.js";
 import { soundFx } from "./audio.js";
 import { sendTransmission, recordVisitorPing, getBackendStatus } from "./firebase-service.js";
 
-// Session start timestamp for uptime counter
 window.__sessionStartTime = Date.now();
 
-function initApp() {
-  // 1. Initialize Canvas Background & Cursor
-  initBackground();
+async function initApp() {
+  initFlowFieldBackground({
+    variant: "flow-field",
+    speed: 1.0,
+    size: 1.0,
+    length: 1.0,
+    density: 1.0,
+    opacity: 1.0,
+    hue: 0,
+    saturation: 1.0,
+    brightness: 1.0
+  }).then((ok) => {
+    if (!ok) initBackground({ matrixOnly: false });
+  });
+  initBackground({ matrixOnly: true });
   initCustomCursor();
-
-  // 2. Initialize Boot Sequence
+  init3DScene();
+  init3DCardTilt();
   initBootSequence();
 
-  // 3. Initialize Interactive Modules
   initNavigation();
+  initKineticText();
   initTerminal();
+  initBookShowcase();
   initSkills();
   initProjects();
+  initHoloCard({ variant: "ashen-one" });
+  initBestsellerBooks();
   initGithub();
 
-  // 4. Initialize Scroll Reveal System
+  renderProfileBindings();
   initScrollReveals();
-
-  // 5. Initialize Live System Telemetry in Footer
+  initTimelineProgress();
   initTelemetryClock();
   initVisitorTelemetry();
-
-  // 6. Setup Copy Email & Toast feedback
   setupCopyEmail();
-
-  // 7. Render dynamic profile info
-  renderProfileBindings();
-
-  // 8. Initialize Cyber Transmission Form & Firebase Cloud Backend
+  setupCodeSnippetCopy();
+  setupResumeLinks();
   initContactTransmission();
 }
 
@@ -54,6 +69,18 @@ if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", initApp);
 } else {
   initApp();
+}
+
+// Toast Notification Helper
+function showToast(message) {
+  const toast = document.getElementById("copy-toast");
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toast.__timer);
+  toast.__timer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2800);
 }
 
 // Staggered Scroll Reveal Observer
@@ -69,11 +96,10 @@ function initScrollReveals() {
         }
       });
     },
-    { threshold: 0.05, rootMargin: "0px 0px 50px 0px" }
+    { threshold: 0.06, rootMargin: "0px 0px -30px 0px" }
   );
 
   revealElements.forEach((el) => {
-    // Check if already in viewport
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight && rect.bottom > 0) {
       el.classList.add("revealed");
@@ -81,6 +107,33 @@ function initScrollReveals() {
       observer.observe(el);
     }
   });
+}
+
+// Scroll-driven vertical timeline connecting line animation
+function initTimelineProgress() {
+  const wrapper = document.getElementById("experience-timeline-wrapper");
+  const progressLine = document.getElementById("timeline-progress-line");
+  if (!wrapper || !progressLine) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    progressLine.style.height = "100%";
+    return;
+  }
+
+  function updateLine() {
+    const rect = wrapper.getBoundingClientRect();
+    const viewportTrigger = window.innerHeight * 0.72;
+    const total = rect.height;
+    if (total <= 0) return;
+
+    const progressed = Math.max(0, Math.min(total, viewportTrigger - rect.top));
+    const pct = (progressed / total) * 100;
+    progressLine.style.height = `${pct.toFixed(1)}%`;
+  }
+
+  window.addEventListener("scroll", updateLine, { passive: true });
+  window.addEventListener("resize", updateLine, { passive: true });
+  updateLine();
 }
 
 // Live Local Clock & Uptime Counter in Footer
@@ -91,14 +144,18 @@ function initTelemetryClock() {
   function update() {
     const now = new Date();
     if (clockEl) {
-      clockEl.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      clockEl.textContent = now.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
     }
 
     if (uptimeEl) {
       const elapsedSec = Math.floor((Date.now() - window.__sessionStartTime) / 1000);
       const mins = Math.floor(elapsedSec / 60);
       const secs = elapsedSec % 60;
-      uptimeEl.textContent = `${mins}m ${secs < 10 ? '0' : ''}${secs}s`;
+      uptimeEl.textContent = `${mins}m ${secs < 10 ? "0" : ""}${secs}s`;
     }
   }
 
@@ -109,32 +166,63 @@ function initTelemetryClock() {
 // Copy Email with Toast Feedback
 function setupCopyEmail() {
   const copyBtn = document.getElementById("copy-email-btn");
-  const toast = document.getElementById("copy-toast");
+  if (!copyBtn) return;
 
-  if (copyBtn) {
-    copyBtn.addEventListener("click", () => {
-      soundFx.playClick();
-      const email = profileData.links.email;
-      navigator.clipboard.writeText(email).then(() => {
-        if (toast) {
-          toast.textContent = `Copied ${email} to clipboard!`;
-          toast.classList.add("show");
-          setTimeout(() => {
-            toast.classList.remove("show");
-          }, 2800);
-        }
-      }).catch(() => {
-        if (toast) {
-          toast.textContent = `Email: ${email}`;
-          toast.classList.add("show");
-          setTimeout(() => toast.classList.remove("show"), 2800);
-        }
-      });
-    });
-  }
+  copyBtn.addEventListener("click", () => {
+    soundFx.playClick();
+    const email = profileData.links.email;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard
+        .writeText(email)
+        .then(() => showToast(`Copied ${email} to clipboard`))
+        .catch(() => showToast(`Email: ${email}`));
+    } else {
+      showToast(`Email: ${email}`);
+    }
+  });
 }
 
-// Render dynamic profile elements
+// Copy engineer.py snippet button
+function setupCodeSnippetCopy() {
+  const btn = document.getElementById("copy-code-snippet-btn");
+  const codeEl = document.getElementById("hero-code-block");
+  if (!btn || !codeEl) return;
+
+  btn.addEventListener("click", () => {
+    soundFx.playClick();
+    const cleanCode = codeEl.innerText.replace(/^\d{2}\s/gm, "");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(cleanCode).then(() => {
+        btn.textContent = "Copied!";
+        showToast("Copied engineer.py to clipboard");
+        setTimeout(() => {
+          btn.textContent = "Copy";
+        }, 1800);
+      });
+    }
+  });
+}
+
+// Graceful Resume link handler (works seamlessly once resume PDF URL is added in profile.js)
+function setupResumeLinks() {
+  const resumeLinks = [
+    document.getElementById("hero-btn-resume"),
+    document.getElementById("download-resume-btn")
+  ].filter(Boolean);
+
+  resumeLinks.forEach((link) => {
+    link.addEventListener("click", (e) => {
+      soundFx.playClick();
+      const url = profileData.links.resumeUrl;
+      if (!url || url === "#resume-placeholder") {
+        e.preventDefault();
+        showToast("Add your resume PDF path in data/profile.js (links.resumeUrl)");
+      }
+    });
+  });
+}
+
+// Render dynamic profile, timeline, and footer bindings
 function renderProfileBindings() {
   // Status panel rows
   const statusContainer = document.getElementById("status-panel-rows");
@@ -170,67 +258,75 @@ function renderProfileBindings() {
       .join("");
   }
 
-  // Achievement card
-  const achContainer = document.getElementById("achievement-content");
-  if (achContainer) {
-    const ach = profileData.achievement;
-    achContainer.innerHTML = `
-      <div class="achievement-header">
-        <div class="achievement-icon-crest">
-          <span class="font-mono">★</span>
-        </div>
-        <div>
-          <div class="achievement-category">${ach.category}</div>
-          <div class="achievement-title-field">${ach.title}</div>
-        </div>
-      </div>
+  // Experience & Achievements Timeline
+  const timelineContainer = document.getElementById("timeline-container");
+  if (timelineContainer && Array.isArray(profileData.timeline)) {
+    timelineContainer.innerHTML = profileData.timeline
+      .map((item, idx) => {
+        const tagsHtml = (item.highlights || [])
+          .map((tag) => `<span class="timeline-tag">${tag}</span>`)
+          .join("");
 
-      <p class="modal-text" style="margin-top: 0.75rem;">${ach.description}</p>
-
-      <div class="achievement-details-grid">
-        <div class="ach-field">
-          <span class="ach-field-label">Achievement</span>
-          <span class="ach-field-val text-cyan">${ach.title}</span>
-        </div>
-        <div class="ach-field">
-          <span class="ach-field-label">Recognition</span>
-          <span class="ach-field-val">${ach.recognition}</span>
-        </div>
-        <div class="ach-field">
-          <span class="ach-field-label">Year</span>
-          <span class="ach-field-val">${ach.year}</span>
-        </div>
-      </div>
-
-      <div class="editable-hint">
-        💡 <strong>Editable Placeholder:</strong> You can update this achievement title and year directly in <code>data/profile.js</code>.
-      </div>
-    `;
+        return `
+          <div class="timeline-item ${item.featured ? "is-featured" : ""} reveal delay-${(idx % 4) + 1}">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <div class="card-shine"></div>
+              <div class="timeline-meta">
+                <span class="timeline-type">${item.type}</span>
+                <span class="timeline-period">${item.period}</span>
+              </div>
+              <h3 class="timeline-title">${item.title}</h3>
+              <div class="timeline-org">${item.organization}</div>
+              <p class="timeline-desc">${item.description}</p>
+              <div class="timeline-tags">${tagsHtml}</div>
+              ${
+                item.isPlaceholder
+                  ? `<div class="editable-hint font-mono">Editable milestone: update achievement title &amp; year in <code>data/profile.js</code>.</div>`
+                  : ""
+              }
+            </div>
+          </div>
+        `;
+      })
+      .join("");
   }
 
-  // Dynamic link bindings for Socials & Resume
-  const linkedinBtn = document.getElementById("contact-btn-linkedin");
-  if (linkedinBtn && profileData.links.linkedin) {
-    linkedinBtn.href = profileData.links.linkedin;
+  // Dynamic Links & Footer Year
+  const yearEl = document.getElementById("footer-year");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
   }
 
-  const heroGhBtn = document.getElementById("hero-btn-github");
-  if (heroGhBtn && profileData.links.github) {
-    heroGhBtn.href = profileData.links.github;
+  const closingEl = document.getElementById("footer-closing-statement");
+  if (closingEl && profileData.footerQuote) {
+    closingEl.textContent = profileData.footerQuote;
   }
 
-  const contactGhBtn = document.getElementById("contact-btn-gh");
-  if (contactGhBtn && profileData.links.github) {
-    contactGhBtn.href = profileData.links.github;
+  const emailDisplay = document.getElementById("contact-email-display");
+  if (emailDisplay) {
+    emailDisplay.textContent = profileData.links.email;
   }
 
-  const resumeBtn = document.getElementById("download-resume-btn");
-  if (resumeBtn && profileData.links.resumeUrl) {
-    resumeBtn.href = profileData.links.resumeUrl;
-  }
+  const linkTargets = [
+    ["hero-btn-github", profileData.links.github],
+    ["contact-btn-gh", profileData.links.github],
+    ["footer-btn-github", profileData.links.github],
+    ["hero-btn-linkedin", profileData.links.linkedin],
+    ["contact-btn-linkedin", profileData.links.linkedin],
+    ["footer-btn-linkedin", profileData.links.linkedin],
+    ["hero-btn-resume", profileData.links.resumeUrl],
+    ["download-resume-btn", profileData.links.resumeUrl],
+    ["footer-btn-email", `mailto:${profileData.links.email}`]
+  ];
+
+  linkTargets.forEach(([id, href]) => {
+    const el = document.getElementById(id);
+    if (el && href) el.href = href;
+  });
 }
 
-// 8. Transmission Form & Cloud Firebase Integration
+// Cloud Contact Transmission Form (Firebase Firestore + Demo Fallback)
 function initContactTransmission() {
   const form = document.getElementById("transmission-form");
   const submitBtn = document.getElementById("tx-submit-btn");
@@ -240,7 +336,6 @@ function initContactTransmission() {
   const feedbackLog = document.getElementById("hud-tx-log");
   const feedbackStatus = document.getElementById("hud-tx-log-status");
 
-  // Update backend status indicator
   const status = getBackendStatus();
   if (badge) {
     badge.textContent = `BACKEND: ${status.mode}`;
@@ -261,7 +356,6 @@ function initContactTransmission() {
     const subject = form.subject.value;
     const message = form.message.value;
 
-    // Reset log and show feedback console
     if (feedbackBox) feedbackBox.style.display = "block";
     if (feedbackStatus) {
       feedbackStatus.textContent = "TRANSMITTING...";
@@ -269,64 +363,62 @@ function initContactTransmission() {
     }
     if (feedbackLog) {
       feedbackLog.innerHTML = `
-        <div class="log-line text-cyan">&gt; [1/3] Encrypting transmission payload...</div>
-        <div class="log-line text-cyan">&gt; [2/3] Establishing handshake with cloud telemetry...</div>
+        <div class="log-line text-cyan">&gt; [1/3] Validating message payload...</div>
+        <div class="log-line text-cyan">&gt; [2/3] Connecting to transmission channel...</div>
       `;
     }
 
     if (submitBtn) {
       submitBtn.disabled = true;
       const btnText = submitBtn.querySelector(".btn-tx-text");
-      if (btnText) btnText.textContent = "TRANSMITTING...";
+      if (btnText) btnText.textContent = "Sending...";
     }
 
     try {
       const result = await sendTransmission({ name, email, subject, message });
-
       soundFx.playChime();
 
       if (feedbackStatus) {
-        feedbackStatus.textContent = "TRANSMITTED [200 OK]";
+        feedbackStatus.textContent = "DELIVERED [200 OK]";
         feedbackStatus.className = "log-success";
       }
 
       if (feedbackLog) {
         feedbackLog.innerHTML += `
-          <div class="log-line log-success">&gt; [3/3] Transmission confirmed! Packet ID: ${result.packetId}</div>
-          <div class="log-line font-mono" style="color: rgba(255,255,255,0.7); font-size: 0.72rem;">&gt; Timestamp: ${new Date(result.timestamp).toLocaleTimeString()} | Status: Logged</div>
-          ${result.mode === "DEMO_SIMULATION" 
-            ? `<div class="log-line log-warn" style="font-size: 0.72rem; margin-top: 4px;">&gt; ⚡ ${result.note}</div>` 
-            : `<div class="log-line log-success" style="font-size: 0.72rem; margin-top: 4px;">&gt; 🚀 Persisted to Google Cloud Firestore. Raghvendra will review your message.</div>`}
+          <div class="log-line log-success">&gt; [3/3] Message confirmed! Packet ID: ${result.packetId}</div>
+          <div class="log-line font-mono" style="opacity: 0.75; font-size: 0.72rem;">&gt; Timestamp: ${new Date(result.timestamp).toLocaleTimeString()}</div>
+          ${
+            result.mode === "DEMO_SIMULATION"
+              ? `<div class="log-line log-warn" style="font-size: 0.72rem; margin-top: 4px;">&gt; ${result.note}</div>`
+              : `<div class="log-line log-success" style="font-size: 0.72rem; margin-top: 4px;">&gt; Persisted to Google Cloud Firestore.</div>`
+          }
         `;
       }
 
-      // Reset form after a pleasant interval
       setTimeout(() => {
         form.reset();
-      }, 2000);
-
+      }, 1800);
     } catch (err) {
       if (feedbackStatus) {
-        feedbackStatus.textContent = "TRANSMISSION FAILED";
+        feedbackStatus.textContent = "FAILED";
         feedbackStatus.className = "log-error";
       }
       if (feedbackLog) {
         feedbackLog.innerHTML += `
-          <div class="log-line log-error">&gt; [ERROR] ${err.message || "Failed to transmit packet."}</div>
-          <div class="log-line text-muted">&gt; Please verify input fields or connect directly via email.</div>
+          <div class="log-line log-error">&gt; [ERROR] ${err.message || "Failed to send message."}</div>
         `;
       }
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
         const btnText = submitBtn.querySelector(".btn-tx-text");
-        if (btnText) btnText.textContent = "TRANSMIT PACKET";
+        if (btnText) btnText.textContent = "Send Message";
       }
     }
   });
 }
 
-// 9. Global Visitor Telemetry Counter in Footer
+// Global Visitor Telemetry Counter in Footer
 async function initVisitorTelemetry() {
   const visitsEl = document.getElementById("telemetry-visits");
   if (!visitsEl) return;
@@ -334,10 +426,9 @@ async function initVisitorTelemetry() {
   try {
     const result = await recordVisitorPing();
     if (result && result.count) {
-      visitsEl.textContent = `${result.count.toLocaleString()} PINGS`;
+      visitsEl.textContent = `${result.count.toLocaleString()}`;
     }
   } catch {
     visitsEl.textContent = "ONLINE";
   }
 }
-

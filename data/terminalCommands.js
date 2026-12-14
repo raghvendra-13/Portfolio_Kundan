@@ -18,6 +18,7 @@ export const terminalCommands = {
 <span class="cmd-highlight">about</span>          → About Raghvendra & background
 <span class="cmd-highlight">skills</span>         → Technical skills & competency levels
 <span class="cmd-highlight">projects</span>       → List of major projects & status
+<span class="cmd-highlight">3d</span>             → Engage interactive 3D spatial crystal
 <span class="cmd-highlight">status</span>         → Real-time developer & system telemetry
 <span class="cmd-highlight">github</span>         → Open Raghvendra's GitHub repository
 <span class="cmd-highlight">contact</span>        → Get in touch & connect links
@@ -42,10 +43,11 @@ export const terminalCommands = {
     usage: "whoami",
     execute: () => {
       return `
-<span class="cmd-cyan">USER:</span> Raghvendra
-<span class="cmd-cyan">ROLE:</span> BCA Student • Frontend Developer • Aspiring Software Engineer
+<span class="cmd-cyan">USER:</span> Raghvendra Pratap Singh
+<span class="cmd-cyan">ROLE:</span> Student | Frontend Developer | Problem Solver
+<span class="cmd-cyan">GOAL:</span> Aspiring Software Engineer
 <span class="cmd-cyan">LOCATION:</span> India
-<span class="cmd-cyan">FOCUS:</span> Frontend Web Development, Python & Problem Solving`;
+<span class="cmd-cyan">FOCUS:</span> Python, Frontend Development & Problem Solving`;
     }
   },
 
@@ -76,7 +78,7 @@ ${profileData.currentStatus.find(s => s.label === "Goal")?.value || "Software En
       
       skillsData.forEach(skill => {
         const dots = getSkillDots(skill.level, skill.maxLevel);
-        output += `<span class="cmd-highlight">${pad(skill.name, 14)}</span>  <span class="cmd-cyan">${dots}</span>  <span class="cmd-dim">(${skill.level}/10 - ${skill.status})</span>\n`;
+        output += `<span class="cmd-highlight">${pad(skill.name, 16)}</span>  <span class="cmd-cyan">${dots}</span>  <span class="cmd-dim">(${skill.level}/10 - ${skill.status})</span>\n`;
       });
       
       return output;
@@ -98,6 +100,17 @@ ${profileData.currentStatus.find(s => s.label === "Goal")?.value || "Software En
     }
   },
 
+  "3d": {
+    description: "Engage interactive 3D spatial crystal visualizer",
+    usage: "3d",
+    execute: () => {
+      const btn = document.querySelector('[data-tab="spatial3d"]');
+      if (btn) btn.click();
+      return `<span class="cmd-cyan">✦ Switching to 3D Spatial Visualizer...</span>
+Rotate with your mouse cursor or drag to view the crystal mesh in 3D space.`;
+    }
+  },
+
   status: {
     description: "Developer and OS status",
     usage: "status",
@@ -106,12 +119,12 @@ ${profileData.currentStatus.find(s => s.label === "Goal")?.value || "Software En
 <span class="cmd-cyan">[ RAGHVENDRA.OS TELEMETRY ]</span>
 ● SYSTEM STATUS: ONLINE
 ● CURRENT FOCUS:
-  - Learning      → Python
-  - Building      → Web Projects
-  - Improving     → Problem Solving
-  - Ultimate Goal → Software Engineer
+  - Primary Focus → Python & Frontend
+  - Degree        → BCA Student
+  - Practicing    → Problem Solving
+  - Career Goal   → Aspiring Software Engineer
 ● ENVIRONMENT: BCA Curriculum / Self-Driven Practice
-● TERMINAL: Interactive Web Shell v2.6.4`;
+● TERMINAL: Interactive Web Shell v3.0.0`;
     }
   },
 
@@ -201,11 +214,11 @@ Initiating candidate protocol:
     usage: "cat resume",
     execute: () => {
       return `
-<span class="cmd-cyan">[ CANDIDATE DOSSIER: RAGHVENDRA ]</span>
-Title: BCA Student • Frontend Developer • Aspiring Software Engineer
+<span class="cmd-cyan">[ CANDIDATE DOSSIER: RAGHVENDRA PRATAP SINGH ]</span>
+Title: Student | Frontend Developer | Problem Solver — Aspiring Software Engineer
 Education: Bachelor of Computer Applications (BCA)
-Core Skills: HTML, CSS, JavaScript, Python, Java, SQL, Git/GitHub
-Projects: SIH Healthcare Web App, Spam & Security Detection System
+Core Skills: Python, Java, HTML5, CSS3, JavaScript, Databases, Git, GitHub
+Projects: SIH Healthcare Application, Spam & Security Detection System
 Download: <a href="${profileData.links.resumeUrl}" class="cmd-link" download>Download PDF Resume (Configured in profile.js)</a>`;
     }
   },

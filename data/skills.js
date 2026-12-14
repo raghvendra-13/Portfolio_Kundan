@@ -2,102 +2,131 @@
  * Skills & Technical Competencies Data Configuration
  * RAGHVENDRA.OS
  * 
- * Note: Levels are represented honestly as discrete indicators (out of 10)
- * reflecting active learning and practical application, not fake percentages.
+ * Note: Proficiency indicators reflect honest discrete levels (out of 10)
+ * based on active coursework, personal builds, and hands-on practice.
  */
 
 export const skillCategories = [
-  { id: "all", label: "All Modules", icon: "layers" },
-  { id: "frontend", label: "Frontend", icon: "layout" },
+  { id: "all", label: "All Skills", icon: "layers" },
   { id: "programming", label: "Programming", icon: "terminal" },
-  { id: "systems", label: "Databases & Tools", icon: "database" }
+  { id: "frontend", label: "Frontend", icon: "layout" },
+  { id: "other", label: "Databases, Tools & Core", icon: "database" }
 ];
 
 export const skillsData = [
-  // Frontend
-  {
-    name: "HTML5",
-    category: "frontend",
-    level: 7, // ●●●●●●●○○○
-    maxLevel: 10,
-    status: "Strong Foundation",
-    description: "Semantic structure, accessible markup, forms, and modern web standards.",
-    tags: ["Semantic Web", "Forms", "Accessibility", "SEO Basics"],
-    icon: "code"
-  },
-  {
-    name: "CSS3",
-    category: "frontend",
-    level: 6, // ●●●●●●○○○○
-    maxLevel: 10,
-    status: "Proficient",
-    description: "Modern CSS layouts (Flexbox, Grid), responsive design, animations, and glassmorphism styling.",
-    tags: ["Flexbox", "CSS Grid", "Animations", "Responsive Design"],
-    icon: "palette"
-  },
-  {
-    name: "JavaScript (ES6+)",
-    category: "frontend",
-    level: 5, // ●●●●●○○○○○
-    maxLevel: 10,
-    status: "Active Practice",
-    description: "DOM manipulation, asynchronous operations, event handling, ES6+ features, and interactive UI logic.",
-    tags: ["ES6 Modules", "DOM API", "Async/Await", "Event Handling"],
-    icon: "zap"
-  },
-
-  // Programming
+  // Programming (Python highlighted as primary interest)
   {
     name: "Python",
     category: "programming",
-    level: 6, // ●●●●●●○○○○
+    level: 6,
     maxLevel: 10,
+    featured: true,
+    featuredLabel: "Primary Interest",
     status: "Active Learning",
-    description: "Core data structures, object-oriented concepts, scripting, algorithm design, and security heuristics.",
-    tags: ["Data Structures", "OOP", "Algorithm Practice", "Scripting"],
-    icon: "cpu"
+    description:
+      "Core data structures, scripting, object-oriented design, algorithmic problem solving, and security heuristic pipelines.",
+    tags: ["Data Structures", "Algorithms", "Scripting", "Security Heuristics"],
+    icon: "python"
   },
   {
     name: "Java",
     category: "programming",
-    level: 5, // ●●●●●○○○○○
+    level: 5,
     maxLevel: 10,
+    featured: false,
     status: "Foundational",
-    description: "Object-oriented programming (OOP), classes, inheritance, polymorphism, and core Java libraries.",
-    tags: ["OOP Concepts", "Classes & Methods", "Problem Solving", "BCA Curriculum"],
-    icon: "coffee"
+    description:
+      "Object-oriented programming principles, classes, inheritance, polymorphism, and core Java standard libraries.",
+    tags: ["OOP", "Classes & Objects", "Inheritance", "BCA Curriculum"],
+    icon: "java"
   },
 
-  // Databases, Tools & Systems
+  // Frontend
+  {
+    name: "HTML5",
+    category: "frontend",
+    level: 7,
+    maxLevel: 10,
+    featured: false,
+    status: "Strong Foundation",
+    description:
+      "Semantic document architecture, accessible landmarks, responsive forms, and SEO-ready web markup.",
+    tags: ["Semantic HTML", "Accessibility", "Forms", "SEO Structure"],
+    icon: "html"
+  },
+  {
+    name: "CSS3",
+    category: "frontend",
+    level: 6,
+    maxLevel: 10,
+    featured: false,
+    status: "Proficient",
+    description:
+      "Modern layout systems with Flexbox & CSS Grid, glassmorphic surfaces, keyframe motion, and responsive design.",
+    tags: ["Flexbox", "CSS Grid", "Animations", "Responsive UI"],
+    icon: "css"
+  },
+  {
+    name: "JavaScript (ES6+)",
+    category: "frontend",
+    level: 5,
+    maxLevel: 10,
+    featured: false,
+    status: "Active Practice",
+    description:
+      "DOM manipulation, ES modules, asynchronous fetch workflows, event-driven architecture, and interactive UI logic.",
+    tags: ["ES6 Modules", "DOM API", "Async/Await", "Interactive UI"],
+    icon: "javascript"
+  },
+
+  // Other: Databases, Git, GitHub, Problem Solving
   {
     name: "Databases",
-    category: "systems",
-    level: 6, // ●●●●●●○○○○
+    category: "other",
+    level: 6,
     maxLevel: 10,
+    featured: false,
     status: "Core Knowledge",
-    description: "Relational database concepts, SQL queries, table schemas, normalization, and data persistence.",
-    tags: ["SQL", "Relational Models", "Schema Design", "Queries"],
+    description:
+      "Relational database modeling, SQL queries, schema normalization, and cloud NoSQL persistence concepts.",
+    tags: ["SQL", "Relational Schemas", "Normalization", "Data Modeling"],
     icon: "database"
   },
   {
-    name: "Git & GitHub",
-    category: "systems",
-    level: 7, // ●●●●●●●○○○
+    name: "Git",
+    category: "other",
+    level: 7,
     maxLevel: 10,
+    featured: false,
     status: "Proficient",
-    description: "Version control workflows, branching, commits, repository management, and open-source contribution.",
-    tags: ["Version Control", "Branching", "Collaboration", "CLI Workflows"],
-    icon: "git-branch"
+    description:
+      "Distributed version control workflows, branching strategies, commit hygiene, and CLI repository management.",
+    tags: ["Branching", "Commits", "Diff & Merge", "CLI Workflow"],
+    icon: "git"
   },
   {
-    name: "REST APIs & Web Services",
-    category: "systems",
-    level: 5, // ●●●●●○○○○○
+    name: "GitHub",
+    category: "other",
+    level: 7,
     maxLevel: 10,
-    status: "Integrating",
-    description: "Fetching remote data, handling JSON responses, HTTP request methods, and third-party integrations.",
-    tags: ["Fetch API", "JSON", "HTTP Protocols", "Async Workflows"],
-    icon: "network"
+    featured: false,
+    status: "Proficient",
+    description:
+      "Remote repository hosting, pull requests, collaborative workflows, issue tracking, and portfolio deployment.",
+    tags: ["Repositories", "Pull Requests", "Collaboration", "Open Source"],
+    icon: "github"
+  },
+  {
+    name: "Problem Solving",
+    category: "other",
+    level: 6,
+    maxLevel: 10,
+    featured: false,
+    status: "Continuous Practice",
+    description:
+      "Decomposing complex real-world problems into structured logic, debugging systematically, and optimizing solutions.",
+    tags: ["Algorithmic Thinking", "Debugging", "Logical Analysis", "Optimization"],
+    icon: "problem"
   }
 ];
 
