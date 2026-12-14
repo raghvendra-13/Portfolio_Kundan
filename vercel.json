@@ -12,7 +12,7 @@
         },
         {
           "key": "X-Frame-Options",
-          "value": "DENY"
+          "value": "SAMEORIGIN"
         },
         {
           "key": "X-XSS-Protection",
@@ -28,12 +28,12 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://ublctyddhtbgaersvxxb.supabase.co data:; img-src 'self' data: https: blob:; media-src 'self' data: https://ublctyddhtbgaersvxxb.supabase.co; connect-src 'self' https://*.firebaseio.com https://*.googleapis.com https://*.firebase.com https://firestore.googleapis.com https://api.github.com https://cdn.jsdelivr.net https://ublctyddhtbgaersvxxb.supabase.co; worker-src 'self' blob:;"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.gstatic.com https://apis.google.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://ublctyddhtbgaersvxxb.supabase.co data:; img-src 'self' data: https: blob:; media-src 'self' data: blob: https://ublctyddhtbgaersvxxb.supabase.co; connect-src 'self' data: blob: https://*.firebaseio.com https://*.googleapis.com https://*.firebase.com https://firestore.googleapis.com https://api.github.com https://cdn.jsdelivr.net https://ublctyddhtbgaersvxxb.supabase.co; worker-src 'self' blob:; frame-src 'self' blob: data:; frame-ancestors 'self';"
         }
       ]
     },
     {
-      "source": "/(assets|css|js|3d-assets)/(.*)",
+      "source": "/(assets|css|js|3d-assets|landing-pages)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
